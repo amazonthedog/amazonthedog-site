@@ -428,6 +428,22 @@ footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
   .btn, .count-card, .channel { transition: none; }
   .ig-tile img, .ig-cap, .yt-tile img { transition: none; }
 }
+/* Live smile counter over photos (Nov 29, 2026): the same look as the counter in her videos.
+   Its number, and every other smile number, comes from /smiles.json via /smile-counter.js. */
+.smile-hud { position: absolute; left: 10px; bottom: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px; border-radius: 999px; background: rgba(14,16,14,.86); color: #fff; border: 2px solid rgba(255,255,255,.92); box-shadow: 0 8px 20px -8px rgba(0,0,0,.65); font-family: var(--display); line-height: 1; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+.smile-hud .face { width: 26px; height: 26px; flex: none; }
+.smile-hud .face circle:first-child { fill: #F5C518; }
+.smile-hud .face .e { fill: #141414; }
+.smile-hud .face path { fill: none; stroke: #141414; stroke-width: 2; stroke-linecap: round; }
+.smile-hud .lbl { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.smile-hud b { font-size: 20px; font-weight: 700; }
+.smile-hud .of { font-size: 10px; font-weight: 500; opacity: .72; margin-left: -2px; }
+.smile-hud.sm { left: 7px; bottom: 7px; gap: 4px; padding: 3px 9px 3px 3px; }
+.smile-hud.sm .face { width: 19px; height: 19px; }
+.smile-hud.sm b { font-size: 14px; }
+.smile-hud.sm .of { display: none; }
+@media (max-width: 480px) { .smile-hud .of, .smile-hud.sm .lbl { display: none; } }
+@media (max-width: 420px) { .hero-photo .smile-hud .lbl { display: none; } }
 </style>
 <script type="application/ld+json">
 {
@@ -505,8 +521,8 @@ footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
         <h1><span>Same-day smiles.</span><span><span class="gold">$0 delivery fee.</span></span></h1>
         <p class="lede">Amazon the Dog is a gentle black golden shepherd. She goes where a friendly face helps, catches a little frisbee on the way, and counts every smile she gets. Come follow the count to one million.</p>
         <a class="count-card" href="#mission">
-          <span class="row"><b>6,150</b> <span class="of">smiles delivered of 1,000,000</span> <span class="go">How we count →</span></span>
-          <span class="meter" aria-hidden="true"><span style="width: calc(100% * 6150 / 1000000)"></span></span>
+          <span class="row"><b data-smiles="total">6,150</b> <span class="of">smiles delivered of 1,000,000</span> <span class="go">How we count →</span></span>
+          <span class="meter" aria-hidden="true"><span data-smiles-meter style="width: calc(100% * 6150 / 1000000)"></span></span>
         </a>
         <div class="btns">
           <a class="btn btn-ig" href="https://www.instagram.com/amazonthedog__" target="_blank" rel="noopener">
@@ -526,7 +542,7 @@ footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
       <div class="hero-photo">
         <span class="disc flying-disc" aria-hidden="true"></span>
         <figure class="frame">
-          <div class="ph"><picture><source type="image/avif" srcset="img/hero-400.avif 400w, img/hero-640.avif 640w, img/hero-900.avif 900w" sizes="(max-width: 880px) min(400px, calc(100vw - 52px)), (max-width: 1120px) 37vw, 420px"><source type="image/webp" srcset="img/hero-400.webp 400w, img/hero-640.webp 640w, img/hero-900.webp 900w" sizes="(max-width: 880px) min(400px, calc(100vw - 52px)), (max-width: 1120px) 37vw, 420px"><img src="img/hero-640.webp" width="900" height="1125" alt="Amazon, a black Golden Retriever and German Shepherd mix, sitting in the grass with a yak chew in her mouth and a blue bandana" fetchpriority="high"></picture></div>
+          <div class="ph"><picture><source type="image/avif" srcset="img/hero-400.avif 400w, img/hero-640.avif 640w, img/hero-900.avif 900w" sizes="(max-width: 880px) min(400px, calc(100vw - 52px)), (max-width: 1120px) 37vw, 420px"><source type="image/webp" srcset="img/hero-400.webp 400w, img/hero-640.webp 640w, img/hero-900.webp 900w" sizes="(max-width: 880px) min(400px, calc(100vw - 52px)), (max-width: 1120px) 37vw, 420px"><img src="img/hero-640.webp" width="900" height="1125" alt="Amazon, a black Golden Retriever and German Shepherd mix, sitting in the grass with a yak chew in her mouth and a blue bandana" fetchpriority="high"></picture><span class="smile-hud" aria-hidden="true"><svg class="face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><circle class="e" cx="8.6" cy="9.8" r="1.55"/><circle class="e" cx="15.4" cy="9.8" r="1.55"/><path d="M7.2 14.2c1.2 2.1 2.9 3.2 4.8 3.2s3.6-1.1 4.8-3.2"/></svg><span class="lbl">Smiles</span><b data-smiles="total">6,150</b><span class="of">/1M</span></span></div>
           <figcaption>On smile duty, chew in paw.</figcaption>
         </figure>
         <p class="bubble"><small>Amazon says</small>No wallet. No thumbs. Still delivering.</p>
@@ -538,14 +554,14 @@ footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
   <section class="section band mission" id="mission" aria-labelledby="mission-title">
     <div class="wrap">
       <p class="eyebrow">The Million Smile Mission</p>
-      <h2 id="mission-title"><span class="num">6,150</span> smiles delivered. <span class="togo">Next stop: one million.</span></h2>
-      <div class="meter" role="img" aria-label="6,150 of 1,000,000 smiles"><span style="width: calc(100% * 6150 / 1000000)"></span></div>
+      <h2 id="mission-title"><span class="num" data-smiles="total">6,150</span> smiles delivered. <span class="togo">Next stop: one million.</span></h2>
+      <div class="meter" role="img" aria-label="6,150 of 1,000,000 smiles" data-smiles-label="{total} of 1,000,000 smiles"><span data-smiles-meter style="width: calc(100% * 6150 / 1000000)"></span></div>
       <p class="meter-scale" aria-hidden="true"><span>0</span><span>1,000,000</span></p>
       <p class="why">You never know what someone is carrying. One minute with a gentle dog can be the best part of their day.</p>
       <dl class="rules">
         <div><dt>What counts</dt><dd>Anyone her harness camera sees smile at her or greet her warmly. Every smile, family included.</dd></div>
         <div><dt>Counted once</dt><dd>A moment reused in another video never counts twice. If we can't see it, it doesn't count.</dd></div>
-        <div><dt>Honest math</dt><dd>1,050 counted frame by frame so far, plus an estimated 5,100 off camera: her first 20 months, and the smiles the camera missed.</dd></div>
+        <div><dt>Honest math</dt><dd><span data-smiles="counted">1,050</span> counted frame by frame so far, plus an estimated <span data-smiles="estimate">5,100</span> off camera: her first 20 months, and the smiles the camera missed.</dd></div>
       </dl>
     </div>
   </section>
@@ -838,7 +854,7 @@ footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
           <figcaption>Then: small enough for a shopping cart.</figcaption>
         </figure>
         <figure class="frame">
-          <div class="ph"><picture><source type="image/avif" srcset="img/now-red-frisbee-400.avif 400w, img/now-red-frisbee-700.avif 700w" sizes="(max-width: 880px) calc(50vw - 44px), 220px"><source type="image/webp" srcset="img/now-red-frisbee-400.webp 400w, img/now-red-frisbee-700.webp 700w" sizes="(max-width: 880px) calc(50vw - 44px), 220px"><img src="img/now-red-frisbee-400.webp" width="700" height="875" alt="Grown-up Amazon by a pond, nosing her red frisbee in the grass" loading="lazy" decoding="async"></picture></div>
+          <div class="ph"><picture><source type="image/avif" srcset="img/now-red-frisbee-400.avif 400w, img/now-red-frisbee-700.avif 700w" sizes="(max-width: 880px) calc(50vw - 44px), 220px"><source type="image/webp" srcset="img/now-red-frisbee-400.webp 400w, img/now-red-frisbee-700.webp 700w" sizes="(max-width: 880px) calc(50vw - 44px), 220px"><img src="img/now-red-frisbee-400.webp" width="700" height="875" alt="Grown-up Amazon by a pond, nosing her red frisbee in the grass" loading="lazy" decoding="async"></picture><span class="smile-hud sm" aria-hidden="true"><svg class="face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><circle class="e" cx="8.6" cy="9.8" r="1.55"/><circle class="e" cx="15.4" cy="9.8" r="1.55"/><path d="M7.2 14.2c1.2 2.1 2.9 3.2 4.8 3.2s3.6-1.1 4.8-3.2"/></svg><span class="lbl">Smiles</span><b data-smiles="total">6,150</b><span class="of">/1M</span></span></div>
           <figcaption>Now: all frisbee, all heart.</figcaption>
         </figure>
       </div>
@@ -925,6 +941,7 @@ footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
   </div>
 </footer>
 
+<script src="/smile-counter.js" defer></script>
 <script src="/analytics-events.js" defer></script>
 </body>
 </html>
