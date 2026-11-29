@@ -1,5 +1,16 @@
 /*
- * amazonthedog.com — GA4 event tracking (v6, Nov 28 2026). Loaded on every page.
+ * amazonthedog.com — GA4 event tracking (v7, Nov 29 2026). Loaded on every page.
+ *
+ * QR codes:  qr_scan (key event) every time someone arrives from one of her printed QR codes
+ *            (utm_medium in_person or qr, or utm_source qr or sticker), with qr_source,
+ *            qr_campaign, qr_content and qr_scan_number (1st, 2nd... scan on that phone).
+ * Journeys:  every event carries visit_number (their 1st, 2nd, 3rd visit) and visit_source (qr,
+ *            instagram, google, direct...). Every action carries step_number and time_in (time
+ *            on the page before it). page_exit and the goal clicks carry journey: the whole visit
+ *            in one line, e.g. qr›hero›mission›↓events›▶golden-heart›★instagram.
+ * Replays:   Microsoft Clarity (CLARITY_ID below) records visits for replays and heat maps, tagged
+ *            with the visit source, QR scans and goal clicks. Skipped when the browser sends
+ *            Global Privacy Control, for European time zones and on test copies.
  *
  * Every button: each click event carries cta_id, a readable name that is unique on the page:
  *            page_section_action, e.g. home_hero_instagram, music_more_youtube, gallery_viewer_love.
@@ -34,19 +45,170 @@
     'soundcloud.com': 'soundcloud'
   };
 
+  // Microsoft Clarity project id (visit replays + heat maps). Empty = Clarity off.
+  var CLARITY_ID = '';
+  // Goals and big moments also go to Clarity, so its replays can be filtered by them
+  var CLARITY_EVENTS = { qr_scan: 1, follow_click: 1, invite_click: 1, book_click: 1, calendar_click: 1, music_play: 1, music_finish: 1, photo_love: 1, photo_share: 1, follow_page_click: 1, menu_open: 1, rage_click: 1 };
+  function clarity() {
+    if (typeof window.clarity !== 'function') return;
+    try { window.clarity.apply(window, arguments); } catch (err) { /* ignore */ }
+  }
+
   // Test visits (?ga_debug=1): GA4 only honours debug_mode when it rides on each event
+  var visitNo = 1, visitSource = 'direct';
   function send(name, params) {
     params = params || {};
+    params.visit_number = visitNo;
+    params.visit_source = visitSource;
     if (window.gaDebug) params.debug_mode = true;
     window.gtag('event', name, params);
+    if (CLARITY_EVENTS[name]) clarity('event', name);
+    store.set('atd_last', String(Date.now()));
   }
+  // Device-only notes (visit count, last activity, QR scans). Blocked storage just means every
+  // visit counts as a first visit.
+  var store = {
+    get: function (k, tab) { try { return (tab ? window.sessionStorage : window.localStorage).getItem(k); } catch (err) { return null; } },
+    set: function (k, v, tab) { try { (tab ? window.sessionStorage : window.localStorage).setItem(k, v); } catch (err) { /* blocked */ } }
+  };
   function clean(s, n) { return (s || '').replace(/\s+/g, ' ').trim().slice(0, n || 60); }
-  function textOf(a) { return clean(a.textContent) || clean(a.getAttribute('aria-label')); }
+  // A link's visible words, spaced, without decorations hidden from screen readers (↗, icons)
+  function textOf(a) {
+    var parts = [];
+    (function walk(n) {
+      for (var c = n.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) parts.push(c.nodeValue);
+        else if (c.nodeType === 1 && c.getAttribute('aria-hidden') !== 'true') walk(c);
+      }
+    })(a);
+    return clean(parts.join(' ')) || clean(a.getAttribute('aria-label'));
+  }
   function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40); }
 
   // Short page name for button names: home, gallery, music, privacy, 404 (a new page: its path)
   var PAGE = /^Page not found/.test(document.title) ? '404'
     : slug(window.location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '')) || 'home';
+
+  /* ---------- The visit: where it came from, which visit it is, QR scans ---------- */
+
+  var utm = { source: '', medium: '', campaign: '', content: '' };
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    Object.keys(utm).forEach(function (k) { utm[k] = clean(qs.get('utm_' + k), 60).toLowerCase(); });
+  } catch (err) { /* very old browser */ }
+
+  var isQR = /^(in_person|qr)$/.test(utm.medium) || /^(qr|sticker)$/.test(utm.source);
+  var SOURCES = [
+    [/^(ig|instagram)$|(^|\.)instagram\.com$/, 'instagram'], [/^(fb|facebook)$|(^|\.)facebook\.com$|^fb\.me$/, 'facebook'],
+    [/^tiktok$|(^|\.)tiktok\.com$/, 'tiktok'], [/^(yt|youtube)$|(^|\.)youtube\.com$|^youtu\.be$/, 'youtube'],
+    [/^(snap|snapchat)$|(^|\.)snapchat\.com$/, 'snapchat'], [/^linkedin$|(^|\.)linkedin\.com$|^lnkd\.in$/, 'linkedin'],
+    [/^soundcloud$|(^|\.)soundcloud\.com$/, 'soundcloud'], [/^(x|twitter)$|^t\.co$|(^|\.)(x|twitter)\.com$/, 'x'],
+    [/^google$|(^|\.)google\.[a-z.]+$/, 'google'], [/^bing$|(^|\.)bing\.com$/, 'bing']
+  ];
+  // Where this page view came from, in one word; '' when it came from another page of this site
+  function arrivedFrom() {
+    if (isQR) return utm.source && utm.source !== 'qr' ? 'qr-' + slug(utm.source) : 'qr';
+    var key = utm.source, host = '';
+    if (!key) {
+      try { host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (err) { host = ''; }
+      if (host && host === window.location.hostname.replace(/^www\./, '')) return '';
+      if (!host) return 'direct';
+      key = host;
+    }
+    for (var i = 0; i < SOURCES.length; i++) if (SOURCES[i][0].test(key)) return SOURCES[i][1];
+    return slug(key.replace(/\.(com|org|net|io|me|co)$/, '')) || 'other';
+  }
+
+  var navType = '';
+  try { navType = window.performance.getEntriesByType('navigation')[0].type; } catch (err) { /* old browser */ }
+  var isReload = navType === 'reload' || navType === 'back_forward';
+  var arrival = arrivedFrom();
+  var now = Date.now();
+  var idle = now - (+store.get('atd_last') || 0) > 30 * 60 * 1000;
+  visitNo = +store.get('atd_visits') || 0;
+  // A new visit: first page in this tab, 30 minutes since the last thing they did, or a fresh
+  // arrival from outside (a QR scan, a bio link) — but never a reload of the same page
+  if (!isReload && (!store.get('atd_visit', true) || idle || (arrival && arrival !== 'direct') || !visitNo)) {
+    visitNo++;
+    store.set('atd_visits', String(visitNo));
+    store.set('atd_visit', '1', true);
+    store.set('atd_src', arrival || 'direct', true);
+  }
+  visitNo = visitNo || 1;
+  visitSource = store.get('atd_src', true) || arrival || 'direct';
+  var prevPage = store.get('atd_page', true);
+  store.set('atd_page', PAGE, true);
+  store.set('atd_last', String(now));
+
+  /* ---------- Journey: the visit as one line ---------- */
+
+  // Steps in order: where they came from, sections they read (5 s on screen), what they tapped.
+  // A step repeated back to back shows once with ×n (photo×6).
+  var trail = [];
+  var steps = 0;          // actions on this page so far (taps, plays, menus)
+  var visibleSeconds = 0; // seconds the page has been on screen (counted below)
+  function addStep(t) {
+    if (!t) return;
+    var last = trail[trail.length - 1];
+    if (last && last.t === t) last.n++; else trail.push({ t: t, n: 1 });
+  }
+  addStep(arrival || (prevPage ? 'from-' + prevPage : 'site'));
+  if (PAGE !== 'home') addStep('@' + PAGE);
+  // At most 100 characters (GA's limit): where they came from, then as much of the end as fits
+  function journey() {
+    var parts = trail.map(function (s) { return s.n > 1 ? s.t + '×' + s.n : s.t; });
+    var all = parts.join('›');
+    if (all.length <= 100) return all;
+    var tail = [];
+    var len = parts[0].length + 2;
+    for (var i = parts.length - 1; i > 0; i--) {
+      if (len + 1 + parts[i].length > 100) break;
+      len += 1 + parts[i].length;
+      tail.unshift(parts[i]);
+    }
+    return parts[0] + '›…›' + tail.join('›');
+  }
+  function timeBucket(s) {
+    return s < 10 ? '0-10s' : s < 30 ? '10-30s' : s < 60 ? '30-60s' : s < 120 ? '1-2 min' : s < 300 ? '2-5 min' : '5+ min';
+  }
+  // Something they did: number it, time it, add it to the journey
+  function acted(params, token) {
+    steps++;
+    params.step_number = steps;
+    params.time_in = timeBucket(visibleSeconds);
+    addStep(token);
+  }
+  var GOALS = { follow_click: 1, invite_click: 1, book_click: 1, calendar_click: 1 };
+
+  /* ---------- Microsoft Clarity: visit replays and heat maps ---------- */
+
+  var tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (err) { /* old browser */ }
+  if (CLARITY_ID && !navigator.globalPrivacyControl && !/^Europe\//.test(tz) &&
+      /(^|\.)amazonthedog\.com$/.test(window.location.hostname)) {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', CLARITY_ID);
+    clarity('set', 'visit_source', visitSource);
+    clarity('set', 'visit_number', String(visitNo));
+    clarity('set', 'page', PAGE);
+    if (isQR) clarity('set', 'qr_scan', utm.campaign || utm.source || 'qr');
+    if (window.gaDebug) clarity('set', 'test_visit', 'yes');
+  }
+
+  // QR scans: every arrival from a printed code (a reload of the same page doesn't count again)
+  if (isQR && !isReload) {
+    var scans = (+store.get('atd_qr') || 0) + 1;
+    store.set('atd_qr', String(scans));
+    send('qr_scan', {
+      qr_source: utm.source || 'none',
+      qr_campaign: utm.campaign || 'none',
+      qr_content: utm.content || 'none',
+      qr_scan_number: scans
+    });
+  }
 
   // Page scripts (the photo gallery) send their own events through this, and anything they
   // sent before this file loaded is waiting in atdQueue. Their buttons get a cta_id here.
@@ -60,8 +222,16 @@
       else if (name === 'photo_close') id = 'viewer_close';
       else if (name === 'photo_love' || name === 'photo_unlove') id = slug(params.button_location || 'grid') + (name === 'photo_love' ? '_love' : '_unlove');
       else if (name === 'photo_share') id = 'viewer_share_' + slug(params.share_method);
+      else if (name === 'menu_open') id = 'header_' + (params.menu === 'follow' ? 'follow_button' : 'menu_button');
       if (id) params.cta_id = PAGE + '_' + id;
     }
+    // Their place in the journey (closing the viewer or un-hearting isn't a step)
+    var token = {
+      gallery_filter: 'filter-' + slug(params.gallery_filter),
+      photo_open: 'photo', photo_view: 'photo', photo_love: '♥', photo_share: '↗share-photo',
+      menu_open: params.menu === 'follow' ? '☰follow' : '☰menu'
+    }[name];
+    if (token) acted(params, token);
     send(name, params);
   }
   window.atdTrack = pageEvent;
@@ -71,7 +241,12 @@
   // Where on the page an element sits: header, footer, the section's id / name class, or main
   function placeOf(el) {
     if (!el || !el.closest) return 'other';
-    if (el.closest('header')) return 'header';
+    if (el.closest('header')) {
+      if (el.closest('#follow-panel')) return 'follow_panel'; // the header's Follow button panel
+      if (el.closest('.nav-follow')) return 'menu_apps';      // the channel icons inside the menu
+      if (el.closest('#site-nav')) return 'menu';
+      return 'header';
+    }
     if (el.closest('footer')) return 'footer';
     var s = el.closest('section');
     if (s) return s.id || s.classList[1] || s.classList[0] || 'section';
@@ -147,6 +322,11 @@
       return ['music_click', { button_location: where, button_text: textOf(a) }, 'music_page'];
     }
 
+    // The Follow page: every channel and how to help (header panel, menu, "See every channel")
+    if (internal && /^\/follow(\/|\.html)?$/.test(url.pathname)) {
+      return ['follow_page_click', { button_location: where, button_text: textOf(a) }, 'follow_page'];
+    }
+
     // "Invite Amazon": a direct message on Instagram
     if (host === 'ig.me') {
       return ['invite_click', { button_location: where, button_text: textOf(a) }, 'invite'];
@@ -210,10 +390,32 @@
   }
   try { nameButtons(); } catch (err) { /* names fall back to the base name at click time */ }
 
+  // A tap's step in the journey: ★ goal, ↓ jump on the page, → another page here, ↗ another site
+  function linkToken(ev, p, action) {
+    switch (ev) {
+      case 'follow_click': return '★' + p.platform;
+      case 'invite_click': return '★invite';
+      case 'book_click': return '★book';
+      case 'calendar_click': return '★calendar';
+      case 'nav_click': return '↓' + slug(p.nav_target);
+      case 'event_link_click': return 'event-' + p.link_type;
+      case 'gallery_click': return '→photos';
+      case 'music_click': return '→songs';
+      case 'follow_page_click': return '→follow-page';
+      case 'reel_click': return 'reel' + p.position;
+      case 'short_click': return 'short' + p.position;
+      default: return p.outbound ? '↗' + action.replace(/^out_/, '') : '→' + action;
+    }
+  }
   function onLink(a) {
     var c = classify(a);
     if (!c) return;
     c[1].cta_id = a.getAttribute('data-cta-id') || ctaBase(a, c[2]);
+    acted(c[1], linkToken(c[0], c[1], c[2]));
+    if (GOALS[c[0]]) {
+      c[1].journey = journey();
+      if (c[0] === 'follow_click') clarity('set', 'followed', c[1].platform);
+    }
     send(c[0], c[1]);
   }
 
@@ -241,7 +443,9 @@
     var key = placeOf(el) + '|' + label;
     if (raged[key]) return;
     raged[key] = true;
-    send('rage_click', { button_location: placeOf(el), click_element: label });
+    var rp = { button_location: placeOf(el), click_element: label };
+    acted(rp, '!rage');
+    send('rage_click', rp);
   }
 
   function onClick(e) {
@@ -251,7 +455,9 @@
       var img = imageOf(e.target);
       // Gallery photos are buttons that open the viewer, which sends its own photo_open / photo_view
       if (img && e.type === 'click' && !img.closest('button, dialog')) {
-        send('image_click', { image_alt: clean(img.getAttribute('alt'), 80), button_location: placeOf(img) });
+        var ip = { image_alt: clean(img.getAttribute('alt'), 80), button_location: placeOf(img) };
+        acted(ip, 'img-tap');
+        send('image_click', ip);
       }
     }
     // Quick taps on the viewer's arrows, or on a heart, are play, not frustration
@@ -267,7 +473,9 @@
     var n = sel ? String(sel).length : 0;
     if (!n) return;
     var node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
-    send('text_copy', { button_location: placeOf(node), copy_length: n }); // the copied text itself is never sent
+    var cp = { button_location: placeOf(node), copy_length: n }; // the copied text itself is never sent
+    acted(cp, 'copy');
+    send('text_copy', cp);
   });
   window.addEventListener('beforeprint', function () { send('page_print', {}); });
 
@@ -289,7 +497,6 @@
   var lastSection = '';
   var secTime = {};
   var engagedSent = {};
-  var visibleSeconds = 0;
   var maxScroll = 0;
   var depthSent = {};
   var timeMarks = [15, 30, 60, 120, 300];
@@ -353,6 +560,7 @@
       secTime[name] = (secTime[name] || 0) + 1;
       if (secTime[name] === 5 && !engagedSent[name]) {
         engagedSent[name] = true;
+        addStep(name);
         send('section_engaged', { section: name });
       }
     });
@@ -380,7 +588,7 @@
     exited = true;
     var top = '', topTime = 0;
     Object.keys(secTime).forEach(function (k) { if (secTime[k] > topTime) { top = k; topTime = secTime[k]; } });
-    var p = { last_section: lastSection || 'none', top_section: top || 'none', max_scroll: maxScroll, visible_seconds: visibleSeconds };
+    var p = { last_section: lastSection || 'none', top_section: top || 'none', max_scroll: maxScroll, visible_seconds: visibleSeconds, step_number: steps, journey: journey() };
     if (lcp) p.lcp_ms = lcp;
     p.cls = Math.round(cls * 1000) / 1000;
     send('page_exit', p);
@@ -395,6 +603,8 @@
   // music_listen with the seconds of each listening stretch (sent on pause, at the end of a
   // song, and when the visitor leaves or switches away, so background listening counts too).
   var players = Array.prototype.slice.call(document.querySelectorAll('iframe.sc-player'));
+  // A song's short name for the journey: golden-heart, shepherd-strength
+  function songWord(title) { return slug(title).split('_').slice(0, 2).join('-').slice(0, 16) || 'song'; }
   var listeners = [];
   function flushListen(p) {
     if (!p.since) return;
@@ -432,7 +642,9 @@
             if (p.played[title]) return;
             p.played[title] = true;
             w.getCurrentSoundIndex(function (n) {
-              send('music_play', { song_title: title, player_location: p.where, position: (typeof n === 'number' ? n + 1 : 0), cta_id: cta + '_play' });
+              var mp = { song_title: title, player_location: p.where, position: (typeof n === 'number' ? n + 1 : 0), cta_id: cta + '_play' };
+              acted(mp, '▶' + songWord(title));
+              send('music_play', mp);
             });
           });
         });
@@ -451,10 +663,12 @@
           // By now the player has moved on to the next song, so use the one that was playing
           var title = p.title;
           flushListen(p);
-          if (title) send('music_finish', { song_title: title, player_location: p.where });
+          if (title) { addStep('✓' + songWord(title)); send('music_finish', { song_title: title, player_location: p.where }); }
         });
         w.bind(SC.Widget.Events.OPEN_SHARE_PANEL, function () {
-          send('music_share', { song_title: p.title || 'unknown', player_location: p.where, cta_id: cta + '_share' });
+          var sp = { song_title: p.title || 'unknown', player_location: p.where, cta_id: cta + '_share' };
+          acted(sp, '↗share-song');
+          send('music_share', sp);
         });
       });
     };
