@@ -1,5 +1,5 @@
 /*
- * amazonthedog.com — GA4 event tracking (v7, Nov 29 2026). Loaded on every page.
+ * amazonthedog.com — GA4 event tracking (v7.1, Nov 29 2026: Clarity on). Loaded on every page.
  *
  * QR codes:  qr_scan (key event) every time someone arrives from one of her printed QR codes
  *            (utm_medium in_person or qr, or utm_source qr or sticker), with qr_source,
@@ -46,7 +46,7 @@
   };
 
   // Microsoft Clarity project id (visit replays + heat maps). Empty = Clarity off.
-  var CLARITY_ID = '';
+  var CLARITY_ID = 'zl7b85ne7k'; // project "amazonthedog.com", Amazon The Dog Google login, Nov 29 2026
   // Goals and big moments also go to Clarity, so its replays can be filtered by them
   var CLARITY_EVENTS = { qr_scan: 1, follow_click: 1, invite_click: 1, book_click: 1, calendar_click: 1, music_play: 1, music_finish: 1, photo_love: 1, photo_share: 1, follow_page_click: 1, menu_open: 1, rage_click: 1 };
   function clarity() {
