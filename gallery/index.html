@@ -196,6 +196,23 @@ footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .btn, .open img, .love svg { transition: none; animation: none !important; }
 }
+/* Live smile counter over photos (Nov 29, 2026): the same look as the counter in her videos.
+   Its number, and every other smile number, comes from /smiles.json via /smile-counter.js. */
+.smile-hud { position: absolute; left: 10px; bottom: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px; border-radius: 999px; background: rgba(14,16,14,.86); color: #fff; border: 2px solid rgba(255,255,255,.92); box-shadow: 0 8px 20px -8px rgba(0,0,0,.65); font-family: var(--display); line-height: 1; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+.smile-hud .face { width: 26px; height: 26px; flex: none; }
+.smile-hud .face circle:first-child { fill: #F5C518; }
+.smile-hud .face .e { fill: #141414; }
+.smile-hud .face path { fill: none; stroke: #141414; stroke-width: 2; stroke-linecap: round; }
+.smile-hud .lbl { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.smile-hud b { font-size: 20px; font-weight: 700; }
+.smile-hud .of { font-size: 10px; font-weight: 500; opacity: .72; margin-left: -2px; }
+.smile-hud.sm { left: 7px; bottom: 7px; gap: 4px; padding: 3px 9px 3px 3px; }
+.smile-hud.sm .face { width: 19px; height: 19px; }
+.smile-hud.sm b { font-size: 14px; }
+.smile-hud.sm .of { display: none; }
+@media (max-width: 480px) { .smile-hud .of, .smile-hud.sm .lbl { display: none; } }
+@media (max-width: 420px) { .hero-photo .smile-hud .lbl { display: none; } }
+.lb-top .smile-hud { position: static; box-shadow: none; border-color: rgba(255,255,255,.35); }
 </style>
 <script type="application/ld+json">
 {
@@ -470,6 +487,7 @@ footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
 <dialog class="lb" id="lb" aria-label="Photo viewer">
   <div class="lb-top">
     <span class="lb-count" id="lb-count"></span>
+    <span class="smile-hud" role="img" aria-label="6,150 of 1,000,000 smiles delivered" data-smiles-label="{total} of 1,000,000 smiles delivered"><svg class="face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><circle class="e" cx="8.6" cy="9.8" r="1.55"/><circle class="e" cx="15.4" cy="9.8" r="1.55"/><path d="M7.2 14.2c1.2 2.1 2.9 3.2 4.8 3.2s3.6-1.1 4.8-3.2"/></svg><span class="lbl">Smiles</span><b data-smiles="total">6,150</b><span class="of">/1M</span></span>
     <button class="lb-x" type="button" id="lb-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="lb-stage" id="lb-stage">
@@ -638,6 +656,7 @@ footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
   }
 })();
 </script>
+<script src="/smile-counter.js" defer></script>
 <script src="/analytics-events.js" defer></script>
 </body>
 </html>
