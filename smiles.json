@@ -1,9 +1,9 @@
 {
-  "total": 6154,
-  "counted": 1054,
+  "total": 6312,
+  "counted": 1212,
   "estimate": 5100,
   "goal": 1000000,
-  "as_of": "2026-11-28",
+  "as_of": "2026-11-29",
   "note": "Counted frame by frame on her harness camera, plus an off-camera estimate. Source: Smile Ledger.",
-  "outing_days": 31
+  "outing_days": 32
 }
