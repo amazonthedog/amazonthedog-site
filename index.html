@@ -221,6 +221,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .card h3 { font-size: var(--s4); }
 .card p { color: var(--muted); }
 .more-photos { margin-top: 28px; display: flex; justify-content: center; }
+.tip-row { display: grid; gap: 12px; padding-top: 8px; max-width: 46rem; }
+.tip-row b { font-family: var(--display); font-weight: 600; }
 .card .tag { font-family: var(--display); font-weight: 600; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--pink-strong); }
 .counter-badge { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); background: rgba(10,12,10,.82); color: #fff; border-radius: 12px; padding: 8px 14px; font-family: var(--display); font-weight: 700; text-align: center; line-height: 1.1; white-space: nowrap; box-shadow: 0 8px 20px -8px rgba(0,0,0,.6); }
 .counter-badge small { display: block; font-size: .68rem; letter-spacing: .12em; color: #F5D98A; }
@@ -579,6 +581,7 @@ footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
       <div class="meter" role="img" aria-label="6,407 of 1,000,000 smiles" data-smiles-label="{total} of 1,000,000 smiles"><span data-smiles-meter style="width: calc(100% * 6407 / 1000000)"></span></div>
       <p class="meter-scale" aria-hidden="true"><span>0</span><span>1,000,000</span></p>
       <p class="why">You never know what someone is carrying. One minute with a gentle dog can be the best part of their day.</p>
+      <p class="find-smile"><a class="btn btn-alt" href="/smiles/">Find your smile <span aria-hidden="true">→</span></a></p>
       <dl class="rules">
         <div><dt>What counts</dt><dd>Anyone her harness camera sees smile at her or greet her warmly. Every smile, family included.</dd></div>
         <div><dt>Counted once</dt><dd>A moment reused in another video never counts twice. If we can't see it, it doesn't count.</dd></div>
@@ -942,6 +945,14 @@ footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
         <a class="btn btn-alt" href="https://www.linkedin.com/company/amazonthedog" target="_blank" rel="noopener">LinkedIn</a>
       </div>
       <p class="handle">@amazonthedog__ on Instagram · @AmazonTheDogDelivers on YouTube · @amazonthedog everywhere else</p>
+      <div class="tip-row" id="tips">
+        <p><b>Tips are treats.</b> You never have to pay for a smile. If you want to send one back, this is how.</p>
+        <div class="btns btns-more">
+          <a class="btn btn-alt" href="https://amazonthedog.gumroad.com/l/next-treat" target="_blank" rel="noopener">Amazon's next treat</a>
+          <a class="btn btn-alt" href="https://amazonthedog.gumroad.com/l/next-mission-trip" target="_blank" rel="noopener">Her next mission trip</a>
+        </div>
+        <p class="handle">Amazon the Dog isn't a charity, so tips aren't tax-deductible.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -958,7 +969,7 @@ footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
       <a href="https://www.linkedin.com/company/amazonthedog" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://soundcloud.com/amazonthedog" target="_blank" rel="noopener">SoundCloud</a>
     </span>
-    <span>A family dog. Not affiliated with Amazon.com, Inc. · <a href="/gallery/">Photos</a> · <a href="/music/">Music</a> · <a href="/follow/">Follow</a> · <a href="/privacy.html">Privacy</a></span>
+    <span>A family dog. Not affiliated with Amazon.com, Inc. · <a href="/gallery/">Photos</a> · <a href="/smiles/">Smiles</a> · <a href="/music/">Music</a> · <a href="/follow/">Follow</a> · <a href="/privacy.html">Privacy</a></span>
   </div>
 </footer>
 

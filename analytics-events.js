@@ -21,6 +21,8 @@
  *            link_click (every other link), image_click, rage_click. Middle-clicks count too.
  * Gallery:   /gallery/ sends photo_open, photo_view, photo_close, photo_love, photo_unlove,
  *            photo_share and gallery_filter through window.atdTrack (below adds their cta_id).
+ * Smiles:    /smiles/ sends smiles_search (the kind of result, never the number), smiles_spin, smiles_view,
+ *            member_open, member_share, photo_request_open/send, takedown_open/send, smiles_form_error. tip_click = Gumroad tips.
  * Music:     the SoundCloud players (iframe.sc-player) on the homepage and /music/ send
  *            music_play (first play of each song), music_progress (25/50/75 %), music_finish,
  *            music_listen (seconds of each listening stretch) and music_share.
@@ -178,7 +180,7 @@
     params.time_in = timeBucket(visibleSeconds);
     addStep(token);
   }
-  var GOALS = { follow_click: 1, invite_click: 1, book_click: 1, calendar_click: 1 };
+  var GOALS = { follow_click: 1, invite_click: 1, book_click: 1, calendar_click: 1, tip_click: 1 };
 
   /* ---------- Microsoft Clarity: visit replays and heat maps ---------- */
 
@@ -306,10 +308,21 @@
       return ['calendar_click', { calendar_action: how, button_location: where }, 'calendar_' + how];
     }
 
+    // Tips (Gumroad: her next treat, her next mission trip)
+    if (/(^|\.)gumroad\.com$/.test(host) && /\/l\/next-/.test(url.pathname)) {
+      var tip = /trip/.test(url.pathname) ? 'trip' : 'treat';
+      return ['tip_click', { tip_option: tip, button_location: where, button_text: textOf(a) }, 'tip_' + tip];
+    }
+
     // The Christmas book (Gumroad: free download or name your price)
     if (/(^|\.)gumroad\.com$/.test(host) || a.hasAttribute('data-book')) {
       var opt = a.getAttribute('data-book') || 'link';
       return ['book_click', { book_option: opt, button_location: where, button_text: textOf(a) }, 'book_' + slug(opt)];
+    }
+
+    // The smile gallery (mission band, footer)
+    if (internal && /^\/smiles(\/|\.html)?$/.test(url.pathname)) {
+      return ['smiles_click', { button_location: where, button_text: textOf(a) }, 'smiles_page'];
     }
 
     // The photo gallery (menu, hero, "See all her photos", footer)
@@ -396,6 +409,8 @@
       case 'follow_click': return '★' + p.platform;
       case 'invite_click': return '★invite';
       case 'book_click': return '★book';
+      case 'tip_click': return '★tip';
+      case 'smiles_click': return '→smiles';
       case 'calendar_click': return '★calendar';
       case 'nav_click': return '↓' + slug(p.nav_target);
       case 'event_link_click': return 'event-' + p.link_type;
