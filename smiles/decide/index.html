@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Takedown request · Amazon the Dog</title>
+<style>
+:root { --bg: #F6F1E7; --surface: #FFFBF3; --ink: #141414; --muted: #5B554B; --line: #E2D9C8; --teal: #137F80; --on: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #121412; --surface: #1A1E1B; --ink: #F3EEE3; --muted: #B6AFA2; --line: #2C322D; --teal: #2BB8B8; --on: #0B1414; color-scheme: dark; } }
+* { box-sizing: border-box; } body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.55 Inter, system-ui, sans-serif; }
+main { max-width: 560px; margin: 0 auto; padding: 32px 16px 64px; display: grid; gap: 18px; } h1 { font: 700 2rem/1.1 Fredoka, ui-rounded, system-ui, sans-serif; margin: 0; } p { margin: 0; }
+img { width: 180px; border-radius: 12px; display: block; } dl { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; overflow-wrap: anywhere; } dt { color: var(--muted); font-size: .875rem; } dd { margin: 0; }
+.b { display: grid; gap: 10px; } button { font: 600 1.0625rem Fredoka, system-ui, sans-serif; padding: 14px 20px; border-radius: 999px; border: 2px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; } button.p { background: var(--teal); color: var(--on); border-color: var(--teal); } button:disabled { opacity: .5; } .m { color: var(--muted); }
+</style>
+</head>
+<body>
+<!-- Rob's page for deciding takedown requests. No analytics and no visit replays here, on purpose. The key sits after # so it is never sent to the web server. -->
+<main id="m"><h1>Takedown request</h1><p class="m" id="s">Loading the request.</p></main>
+<script>
+(function () {
+  var FORM = "https://script.google.com/macros/s/AKfycbzD1TBFujLt6Z2s7EpBR_DQljs2eO07DXZunO2_CpzZqP57M33fIWAQ8QNmk33h6AI6/exec", PHOTOS = "https://amazonthedog.github.io/smile-photos/", m = location.hash.match(/^#(T[0-9A-Z]+)\.([0-9a-f]{20,64})$/), main = document.getElementById('m'), s = document.getElementById('s');
+  function el(t, x, c) { var e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; }
+  function call(d) { return fetch(FORM, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }).then(function (r) { return r.json(); }); }
+  if (!m || !FORM) { s.textContent = 'This link is not complete. Open it from the email.'; return; }
+  var q = { kind: 'decide', id: m[1], key: m[2] };
+  call(q).then(function (d) {
+    if (!d.ok) { s.textContent = 'That link is not valid.'; return; }
+    main.textContent = ''; main.append(el('h1', 'Smile ' + Number(d.smile).toLocaleString('en-US')));
+    var i = new Image(); i.alt = 'The photo on this card'; i.onerror = function () { i.remove(); }; i.src = PHOTOS + d.smile + '.webp'; main.append(i);
+    var dl = el('dl'); [['In the photo', d.who], ['When and where', d.when], ['Wearing', d.wear], ['Not in the photo', d.more], ['Answer to', d.email], ['Status', d.status]].forEach(function (x) { var w = el('div'); w.append(el('dt', x[0]), el('dd', x[1] || 'not given')); dl.append(w); });
+    var b = el('div', null, 'b'), note = el('p', 'Check it against the video first. They were promised an answer within 2 days.', 'm');
+    [['approve', 'Approve, take it down', 'p'], ['ask', 'Ask for more', ''], ['no', 'Decline', '']].forEach(function (x) {
+      var k = el('button', x[1], x[2]); k.onclick = function () {
+        b.querySelectorAll('button').forEach(function (z) { z.disabled = true; });
+        call({ kind: 'decide', id: q.id, key: q.key, act: x[0] }).then(function (r) {
+          if (!r.ok) throw 0; note.textContent = x[0] === 'approve' ? 'Done. The photo is off the page. Tell Claude, so the file gets deleted and Google gets asked to remove it.' : 'Marked: ' + r.status + '. The photo stays up.'; dl.lastChild.lastChild.textContent = r.status; b.querySelectorAll('button').forEach(function (z) { z.disabled = false; });
+        }).catch(function () { note.textContent = 'That did not go through. Try again.'; b.querySelectorAll('button').forEach(function (z) { z.disabled = false; }); });
+      }; b.append(k);
+    });
+    main.append(dl, b, note);
+  }).catch(function () { s.textContent = 'Could not reach the form. Try again in a minute.'; });
+})();
+</script>
+</body>
+</html>
