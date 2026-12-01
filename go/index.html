@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<!-- Google tag (GA4). Custom events: /analytics-events.js -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
+  });
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HXVWFMXMJ2"></script>
+<script>
+  gtag('js', new Date());
+  // Add ?ga_debug=1 to the URL to send a test visit to DebugView (kept out of reports by the Developer traffic filter)
+  window.gaDebug = /[?&]ga_debug=1\b/.test(location.search);
+  gtag('config', 'G-HXVWFMXMJ2', window.gaDebug ? { send_page_view: false } : {});
+  if (window.gaDebug) gtag('event', 'page_view', { debug_mode: true }); // the flag only sticks per event
+</script>
+<title>Amazon the Dog · One tap</title>
+<meta name="description" content="On the way to Amazon the Dog.">
+<meta name="theme-color" content="#1FA3A3">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face { font-family: "Fredoka"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/fredoka-latin-var.woff2) format("woff2"); unicode-range: U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+20AC,U+2122; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/fonts/inter-latin-var.woff2) format("woff2"); unicode-range: U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+20AC,U+2122; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; background: #F6F1E7; color: #141414; font-family: "Inter", system-ui, sans-serif; line-height: 1.5; }
+main { width: 100%; }
+section { max-width: 440px; margin-inline: auto; padding: 28px 20px max(28px, env(safe-area-inset-bottom, 0px)); display: grid; gap: 16px; justify-items: center; text-align: center; }
+img { width: min(240px, 58vw); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; transform: rotate(-2deg); box-shadow: 0 26px 44px -26px rgba(20,20,20,.6); display: block; }
+h1 { font-family: "Fredoka", system-ui, sans-serif; font-weight: 700; font-size: clamp(1.7rem, 7vw, 2.2rem); line-height: 1.1; margin: 6px 0 0; text-wrap: balance; }
+p { margin: 0; color: #5B554B; }
+.go { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 64px; padding: 16px 22px; border-radius: 999px; background: #C4295E; color: #fff; font-family: "Fredoka", system-ui, sans-serif; font-weight: 600; font-size: 1.3rem; text-decoration: none; }
+.all { color: #137F80; font-weight: 600; }
+a:focus-visible { outline: 3px solid #1FA3A3; outline-offset: 3px; }
+@media (prefers-color-scheme: dark) { body { background: #121412; color: #F3EEE3; } p { color: #B6AFA2; } .all { color: #2BB8B8; } }
+</style>
+</head>
+<body>
+<main>
+  <section id="sheet">
+    <img src="/img/hero-400.webp" alt="Amazon the Dog, a black golden shepherd" width="400" height="500">
+    <h1 id="t">Come along on the Million Smile Mission.</h1>
+    <p id="s">Pick an app and follow along.</p>
+    <a class="go" id="go" href="/follow/">See every way to follow</a>
+    <a class="all" id="all" href="/follow/">See all her channels</a>
+  </section>
+</main>
+<script>
+/* Tracked step between the Million Smile Mission sheet (a PDF) and an app.
+   A PDF tap can't be counted by Google Analytics, so it lands here first: the visit carries the sheet's
+   UTM tags and the button below is an ordinary link, counted by /analytics-events.js (follow_click, invite_click, tip_click).
+   iPhones wait for one tap, because iOS only opens an app from a real tap. Everything else goes straight on. */
+(function () {
+  var q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  var G = '?utm_source=' + encodeURIComponent(q.get('utm_source') || 'book') + '&utm_medium=' + encodeURIComponent(q.get('utm_medium') || 'pdf') + '&utm_campaign=' + encodeURIComponent(q.get('utm_campaign') || 'mission-sheet') + '&utm_content=';
+  var TO = {
+    instagram: ['Follow me on Instagram', 'Open Instagram', 'https://www.instagram.com/amazonthedog__'],
+    youtube: ['Watch me on YouTube', 'Open YouTube', 'https://www.youtube.com/@AmazonTheDogDelivers'],
+    tiktok: ['Follow me on TikTok', 'Open TikTok', 'https://www.tiktok.com/@amazonthedog'],
+    facebook: ['Follow me on Facebook', 'Open Facebook', 'https://www.facebook.com/amazonthedog'],
+    snapchat: ['Add me on Snapchat', 'Open Snapchat', 'https://www.snapchat.com/@amazonthedog'],
+    soundcloud: ['Hear my songs', 'Open SoundCloud', 'https://soundcloud.com/amazonthedog'],
+    linkedin: ['Follow me on LinkedIn', 'Open LinkedIn', 'https://www.linkedin.com/company/amazonthedog'],
+    invite: ['Invite me to visit', 'Message me on Instagram', 'https://ig.me/m/amazonthedog__'],
+    treat: ['Is that for me?', 'Buy me a treat', 'https://amazonthedog.gumroad.com/l/next-treat' + G + 'treat', 1],
+    trip: ['Send me out there', 'Help with my next trip', 'https://amazonthedog.gumroad.com/l/next-mission-trip' + G + 'trip', 1]
+  };
+  var d = TO[(q.get('to') || '').toLowerCase()]; if (!d) return;
+  var a = document.getElementById('go'), ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var wait = ios && !d[3];
+  document.getElementById('t').textContent = d[0];
+  document.getElementById('s').textContent = wait ? 'One more tap and you\u2019re there.' : 'On the way. If nothing happens, tap the button.';
+  a.textContent = d[1]; a.href = d[2]; a.setAttribute('rel', 'noopener');
+  var nav = ''; try { nav = performance.getEntriesByType('navigation')[0].type; } catch (e) { }
+  if (wait || nav === 'back_forward' || q.get('stay')) return;
+  var done = false; function leave() { if (!done) { done = true; a.click(); } }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) done = true; });
+  // leave once Google Analytics has loaded (so the visit and the tap are sent), or after 2 seconds
+  window.addEventListener('load', function () { gtag('get', 'G-HXVWFMXMJ2', 'client_id', function () { setTimeout(leave, 250); }); setTimeout(leave, 2000); });
+})();
+</script>
+<script src="/analytics-events.js" defer></script>
+</body>
+</html>
