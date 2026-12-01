@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (GA4). Custom events: /analytics-events.js -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
+  });
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HXVWFMXMJ2"></script>
+<script>
+  gtag('js', new Date());
+  // Add ?ga_debug=1 to the URL to send a test visit to DebugView (kept out of reports by the Developer traffic filter)
+  window.gaDebug = /[?&]ga_debug=1\b/.test(location.search);
+  gtag('config', 'G-HXVWFMXMJ2', window.gaDebug ? { send_page_view: false } : {});
+  if (window.gaDebug) gtag('event', 'page_view', { debug_mode: true }); // the flag only sticks per event
+</script>
+<title>Smile gallery · Amazon the Dog</title>
+<meta name="description" content="6,407 smiles and counting, and every one has a number. Find yours, and ask for your photos and video free. Kindness is free.">
+<link rel="canonical" href="https://amazonthedog.com/smiles/">
+<meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121412" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/fonts/fredoka-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amazon the Dog">
+<meta property="og:title" content="Are you in here?">
+<meta property="og:description" content="6,407 smiles and counting, and every one has a number. Find yours, and ask for your photos and video free. Kindness is free.">
+<meta property="og:url" content="https://amazonthedog.com/smiles/">
+<meta property="og:image" content="https://amazonthedog.com/img/share/million-smiles-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Amazon the Dog and her Million Smile Mission">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Are you in here?">
+<meta name="twitter:description" content="6,407 smiles and counting, and every one has a number. Find yours, and ask for your photos and video free. Kindness is free.">
+<meta name="twitter:image" content="https://amazonthedog.com/img/share/million-smiles-1200x630.jpg">
+<style>
+@font-face { font-family: "Fredoka"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/fredoka-latin-var.woff2) format("woff2"); unicode-range: U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+20AC,U+2122; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/fonts/inter-latin-var.woff2) format("woff2"); unicode-range: U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+20AC,U+2122; }
+@font-face { font-family: "Fredoka Fallback"; font-weight: 300 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 100.06%; ascent-override: 97.34%; descent-override: 23.59%; line-gap-override: 0%; }
+@font-face { font-family: "Fredoka Fallback"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 93.4%; ascent-override: 104.3%; descent-override: 25.3%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 106.23%; ascent-override: 91.22%; descent-override: 22.78%; line-gap-override: 0%; }
+:root {
+  --bg: #F6F1E7; --surface: #FFFBF3; --ink: #141414; --muted: #5B554B; --line: #E2D9C8;
+  --teal: #1FA3A3; --teal-strong: #137F80; --on-teal: #FFFFFF;
+  --green: #2F6B3F; --band: #2F6B3F; --on-band: #F6F1E7; --on-band-muted: #CFE0D1; --gold-on-band: #F5D98A;
+  --gold: #E3B23C; --pink: #E8457A; --pink-strong: #C4295E;
+  --photo-a: #2A2D2A; --solid: #141414; --on-solid: #F6F1E7;
+  --display: "Fredoka", "Fredoka Fallback", "Baloo 2", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --s1: 0.875rem; --s2: 1rem; --s3: 1.125rem; --s4: 1.5rem; --s5: 2.25rem; --s6: clamp(2.6rem, 7vw, 4.5rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121412; --surface: #1A1E1B; --ink: #F3EEE3; --muted: #B6AFA2; --line: #2C322D;
+    --teal: #2BB8B8; --teal-strong: #2BB8B8; --on-teal: #0B1414;
+    --green: #7DBB8C; --band: #1C3424; --on-band: #F3EEE3; --on-band-muted: #A9C7AF; --gold-on-band: #EBC15A;
+    --gold: #EBC15A; --pink: #F06A95; --pink-strong: #F488AB; --photo-a: #2F3430; --solid: #F3EEE3; --on-solid: #121412;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121412; --surface: #1A1E1B; --ink: #F3EEE3; --muted: #B6AFA2; --line: #2C322D;
+  --teal: #2BB8B8; --teal-strong: #2BB8B8; --on-teal: #0B1414;
+  --green: #7DBB8C; --band: #1C3424; --on-band: #F3EEE3; --on-band-muted: #A9C7AF; --gold-on-band: #EBC15A;
+  --gold: #EBC15A; --pink: #F06A95; --pink-strong: #F488AB; --photo-a: #2F3430; --solid: #F3EEE3; --on-solid: #121412;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: var(--s2); line-height: 1.6; overflow-x: hidden; }
+h1, h2 { font-family: var(--display); font-weight: 600; line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+button { font: inherit; color: inherit; }
+.wrap { max-width: 1240px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-family: var(--display); font-weight: 500; font-size: var(--s1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
+.band { background: var(--band); color: var(--on-band); }
+.band .eyebrow { color: var(--gold-on-band); }
+
+/* Header (same as the homepage) */
+.top { padding-block: 18px; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 1.3rem; text-decoration: none; }
+.disc { border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, var(--teal) 0 30%, color-mix(in srgb, #fff 45%, var(--teal)) 31% 34%, var(--teal) 35% 60%, color-mix(in srgb, #000 22%, var(--teal)) 61% 66%, var(--teal) 67% 100%); box-shadow: 0 10px 18px -10px rgba(0,0,0,.45); }
+.mini-disc { width: 30px; height: 12px; }
+
+/* Buttons */
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: var(--s3); text-decoration: none; padding: 14px 22px; border-radius: 999px; border: 0; cursor: pointer; transition: transform .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-ig { background: var(--teal-strong); color: var(--on-teal); box-shadow: 0 6px 0 -2px color-mix(in srgb, var(--teal-strong) 45%, transparent); }
+.btn-yt { background: var(--solid); color: var(--on-solid); }
+.band .btn-yt { background: var(--on-band); color: var(--band); }
+.btn-alt { font-size: var(--s2); padding: 10px 18px; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+.band .btn-alt { color: var(--on-band); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--on-band) 45%, transparent); }
+
+/* Footer */
+footer { padding-block: 36px; font-size: var(--s1); color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; }
+footer .links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
+
+
+/* Smile gallery (/smiles/). Extra tokens on top of the site's own. */
+:root { --metal: #3A3D3A; --metal-hi: #6D726C; --card: #FFFDF8; --card-ink: #141414; --card-muted: #5B554B; --card-line: #E2D9C8; --t1: #DDEFEC; --t2: #F8E9C4; --t3: #F9DCE5; --t4: #DCE9DD; --tile-ink: #2A2A26; --err: #A3123F; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --metal: #2A2E2B; --metal-hi: #59605A; --card: #F3EEE3; --t1: #1B3533; --t2: #3A3116; --t3: #3A2028; --t4: #1E3324; --tile-ink: #E9E3D6; --err: #FF8FAF; } }
+:root[data-theme="dark"] { --metal: #2A2E2B; --metal-hi: #59605A; --card: #F3EEE3; --t1: #1B3533; --t2: #3A3116; --t3: #3A2028; --t4: #1E3324; --tile-ink: #E9E3D6; --err: #FF8FAF; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; margin: 0; }
+:where(dialog, main) :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hero { padding-block: 12px clamp(40px, 6vw, 72px); overflow-x: clip; }
+.hero .wrap { display: grid; gap: 32px 56px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 880px) { .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; row-gap: 22px; } .hero .say { grid-area: 2 / 1; } .hero .tools { grid-area: 3 / 1; } .hero .rolo { grid-area: 1 / 2 / -1 / 3; } }
+.say, .tools { display: grid; gap: 16px; align-content: center; }
+.say h1 { font-size: clamp(2.5rem, 8vw, 4.1rem); font-weight: 700; }
+.say .lede { font-size: 1.125rem; color: var(--muted); max-width: 46ch; }
+.say .lede strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.find { display: flex; gap: 10px; max-width: 430px; }
+.find input { flex: 1; min-width: 0; padding: 13px 18px; border-radius: 999px; border: 2px solid var(--line); background: var(--surface); font-family: var(--display); font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.sbtn { display: inline-flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 600; font-size: 1.0625rem; line-height: 1.2; padding: 13px 22px; border-radius: 999px; border: 0; cursor: pointer; background: var(--teal-strong); color: var(--on-teal); text-decoration: none; }
+.sbtn:hover { filter: brightness(1.06); }
+.sbtn.dark { background: var(--solid); color: var(--on-solid); }
+.sbtn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+.sbtn[disabled] { opacity: .55; cursor: default; filter: none; }
+.hint { font-size: .9375rem; color: var(--muted); min-height: 1.6em; }
+.hint.err { color: var(--err); }
+.link { background: none; border: 0; padding: 4px 0; color: var(--teal-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+
+/* The Rolodex */
+.rolo { display: grid; justify-items: center; gap: 18px; touch-action: pan-y; min-width: 0; }
+.stage { position: relative; width: min(330px, 78vw); height: calc(min(330px, 78vw) * 1.5 + 66px); perspective: 1300px; perspective-origin: 50% 20%; cursor: grab; user-select: none; -webkit-user-select: none; }
+.stage:active { cursor: grabbing; }
+.card { position: absolute; left: 0; right: 0; top: 66px; height: calc(min(330px, 78vw) * 1.5 - 26px); transform-origin: 50% 104%; transition: transform .42s cubic-bezier(.3,.9,.3,1), opacity .3s; background: var(--card); color: var(--card-ink); border-radius: 4px 14px 12px 12px; padding: 10px 10px 34px; display: grid; grid-template-rows: minmax(0,1fr) auto; gap: 8px; box-shadow: 0 18px 34px -20px rgba(0,0,0,.6), 0 0 0 1px var(--card-line); text-align: left; border: 0; width: 100%; cursor: inherit; }
+.card .tab { position: absolute; bottom: calc(100% - 1px); height: 27px; padding: 3px 14px 0; min-width: 92px; text-align: center; border-radius: 9px 9px 0 0; background: var(--card); box-shadow: 0 -1px 0 0 var(--card-line); font-family: var(--display); font-weight: 600; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.card .pic { border-radius: 8px; overflow: hidden; background: #2A2D2A; min-height: 0; }
+.card .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; pointer-events: none; }
+.card .pic.no { display: grid; place-items: center; align-content: center; gap: 10px; padding: 20px; text-align: center; color: var(--tile-ink); font-family: var(--display); font-size: 1rem; line-height: 1.35; }
+.card .pic.no svg { width: 88px; height: 88px; }
+.card .meta { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding-inline: 4px; }
+.card .num { font-family: var(--display); font-weight: 700; font-size: 1.9rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.card .num small { display: block; font-size: .75rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--card-muted); margin-bottom: 4px; }
+.card .who { font-size: .8125rem; line-height: 1.35; color: var(--card-muted); text-align: right; }
+.card .who b { display: block; color: var(--card-ink); font-weight: 600; }
+.card::before, .card::after { content: ""; position: absolute; bottom: 0; width: 18px; height: 20px; border-radius: 9px 9px 0 0; background: var(--bg); box-shadow: inset 0 1px 0 var(--card-line); }
+.card::before { left: 26%; } .card::after { right: 26%; }
+.base { position: absolute; left: -9%; right: -9%; bottom: 0; height: 34px; border-radius: 17px; background: linear-gradient(var(--metal-hi), var(--metal) 45%); z-index: 60; pointer-events: none; box-shadow: 0 14px 22px -14px rgba(0,0,0,.7); }
+.base::before, .base::after { content: ""; position: absolute; top: -22px; width: 14px; height: 34px; border: 4px solid var(--metal-hi); border-bottom: 0; border-radius: 10px 10px 0 0; }
+.base::before { left: calc(26% + 2%); } .base::after { right: calc(26% + 2%); }
+.ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ctl .sbtn { padding: 11px 18px; font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+
+/* Wall */
+.wall { padding-block: clamp(32px, 5vw, 56px); }
+.wall .head { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; justify-content: space-between; margin-bottom: 20px; }
+.wall h2, .promise h2, .tips h2 { font-size: clamp(1.6rem, 4.4vw, 2.25rem); }
+.wall .head p { color: var(--muted); max-width: 52ch; margin-top: 6px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { cursor: pointer; border: 0; border-radius: 999px; padding: 9px 16px; font-family: var(--display); font-weight: 600; font-size: .9375rem; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); }
+.chip[aria-pressed="true"] { background: var(--teal-strong); color: var(--on-teal); box-shadow: none; }
+.sgrid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100px, 28%), 1fr)); }
+.stile { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: pointer; position: relative; aspect-ratio: 4 / 5; background: var(--t1); color: var(--tile-ink); }
+.stile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stile .n { position: absolute; left: 6px; bottom: 6px; font-family: var(--display); font-weight: 600; font-size: .875rem; line-height: 1; padding: 5px 9px; border-radius: 999px; background: #141414; color: #F6F1E7; font-variant-numeric: tabular-nums; }
+.stile.no { display: grid; place-items: center; }
+.stile.no svg { width: 46%; height: auto; opacity: .85; margin-bottom: 14%; }
+.smore { display: flex; justify-content: center; margin-top: 22px; }
+svg .st { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; }
+svg .fl { fill: currentColor; }
+
+.band { background: var(--band); color: var(--on-band); }
+.promise { padding-block: clamp(36px, 6vw, 64px); }
+.promise .wrap { display: grid; gap: 24px 48px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 820px) { .promise .wrap { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+.promise p { color: var(--on-band-muted); max-width: 60ch; }
+.promise .txt { display: grid; gap: 14px; }
+.promise .sbtn { background: var(--on-band); color: var(--band); }
+.promise img { justify-self: center; max-height: 300px; width: auto; }
+
+.tips { padding-block: clamp(36px, 6vw, 64px); }
+.tips .wrap { display: grid; gap: 28px 56px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 820px) { .tips .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.tips .col { display: grid; gap: 12px; align-content: start; justify-items: start; }
+.tips p, .tips li { color: var(--muted); max-width: 58ch; }
+.tips ul { margin: 0; padding-left: 1.15em; display: grid; gap: 8px; }
+.fine { font-size: .875rem; }
+
+/* Dialogs */
+dialog { border: 0; padding: 0; width: min(540px, calc(100vw - 24px)); max-height: min(92dvh, 860px); border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); }
+dialog::backdrop { background: rgba(10,14,12,.62); }
+.dlg { padding: 22px clamp(16px, 4vw, 28px) 26px; display: grid; gap: 16px; }
+.dlg .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.x { border: 0; background: transparent; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; cursor: pointer; margin: -6px -8px -6px 0; }
+.dlg h3 { font-size: 1.5rem; }
+.dlg .sub { color: var(--muted); }
+.steps { display: flex; gap: 6px; }
+.steps i { height: 5px; flex: 1; border-radius: 3px; background: var(--line); }
+.steps i.on { background: var(--teal); }
+.fld { display: grid; gap: 6px; }
+.fld label, .fld legend { font-weight: 600; font-size: .9375rem; padding: 0; }
+.fld small { color: var(--muted); font-size: .875rem; line-height: 1.45; }
+.fld input[type=text], .fld input[type=email], .fld input[type=tel], .fld select, .fld textarea { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); font-size: 1rem; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.opt { display: flex; gap: 10px; align-items: flex-start; padding: 11px 13px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 400 !important; cursor: pointer; margin-top: 8px; line-height: 1.45; }
+.opt input { margin: 4px 0 0; accent-color: var(--teal-strong); flex: none; }
+.opt:has(:checked) { box-shadow: inset 0 0 0 2px var(--teal); }
+.sum { background: var(--bg); border-radius: 12px; padding: 14px 16px; font-size: .9375rem; display: grid; gap: 6px; overflow-wrap: anywhere; }
+.sum b { font-weight: 600; }
+.two { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
+.big { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.big .pic { border-radius: 12px; overflow: hidden; aspect-ratio: 4/5; background: var(--t1); color: var(--tile-ink); display: grid; place-items: center; }
+.big .pic img { width: 100%; height: 100%; object-fit: cover; }
+.big .pic svg { width: 60%; }
+.big .nn { font-family: var(--display); font-weight: 700; font-size: 2.2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.act { display: grid; gap: 10px; }
+
+.tips.kind .wrap { grid-template-columns: minmax(0, 1fr); }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "@id": "https://amazonthedog.com/smiles/#page",
+ "url": "https://amazonthedog.com/smiles/",
+ "name": "Amazon the Dog smile gallery",
+ "about": {
+  "@id": "https://amazonthedog.com/#brand"
+ },
+ "isPartOf": {
+  "@id": "https://amazonthedog.com/#site"
+ }
+}
+</script>
+<link rel="stylesheet" href="/site-menu.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="Amazon the Dog home"><span class="disc mini-disc" aria-hidden="true"></span>Amazon the Dog</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/#mission">The mission</a></li>
+        <li><a href="/#events">Where she'll be</a></li>
+        <li><a href="/#book">Her book</a></li>
+        <li><a href="/music/">Her songs</a></li>
+        <li><a href="/gallery/">Photos</a></li>
+        <li><a href="/#story">Her story</a></li>
+      </ul>
+      <div class="nav-follow">
+        <p><b>Join the Million Smile Mission</b>Follow her on any app. Every one gets different videos.</p>
+        <div class="nav-icons">
+          <a href="https://www.instagram.com/amazonthedog__" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.youtube.com/@AmazonTheDogDelivers" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9v6l5-3z"/></svg></a>
+          <a href="https://www.tiktok.com/@amazonthedog" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h3a4 4 0 0 0 4 4v3a7 7 0 0 1-4-1.3V15a6 6 0 1 1-6-6h.5v3.2A3 3 0 1 0 14 15z"/></svg></a>
+          <a href="https://www.facebook.com/amazonthedog" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a>
+          <a href="https://www.snapchat.com/@amazonthedog" target="_blank" rel="noopener" aria-label="Snapchat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3c3 0 5 2.2 5 5.2v2.3l1.6-.5c.6-.2 1 .6.4 1l-1.8 1c.6 1.6 1.9 2.8 3.4 3.3.5.2.4.9-.1 1-1 .3-1.6.5-1.8 1.4-1.2-.1-2.3.1-3.4.9-.7.5-1.4.9-3.3.9s-2.6-.4-3.3-.9c-1.1-.8-2.2-1-3.4-.9-.2-.9-.8-1.1-1.8-1.4-.5-.1-.6-.8-.1-1 1.5-.5 2.8-1.7 3.4-3.3l-1.8-1c-.6-.4-.2-1.2.4-1l1.6.5V8.2C7 5.2 9 3 12 3z"/></svg></a>
+          <a href="https://soundcloud.com/amazonthedog" target="_blank" rel="noopener" aria-label="SoundCloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.4 7.6v10h7.9a3.4 3.4 0 0 0 .5-6.8 5.2 5.2 0 0 0-8.4-3.2zM8.3 8.9h1.1v8.7H8.3zM6.2 10.2h1.1v7.4H6.2zM4.1 11.6h1.1v6H4.1zM2 13.2h1.1v4.4H2z"/></svg></a>
+          <a href="https://www.linkedin.com/company/amazonthedog" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a>
+        </div>
+        <a class="fp-all" href="/follow/">See every channel →</a>
+      </div>
+    </nav>
+    <div class="hdr-actions">
+      <button class="btn btn-ig follow-toggle" type="button" aria-expanded="false" aria-controls="follow-panel">Follow <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="follow-panel" id="follow-panel" hidden>
+        <div class="fp-head">
+          <b>Join the Million Smile Mission</b>
+          <span><strong data-smiles="total">6,407</strong> smiles delivered so far. Pick an app and come along.</span>
+        </div>
+        <div class="fp-meter" aria-hidden="true"><span data-smiles-meter style="width: calc(100% * 6407 / 1000000)"></span></div>
+        <ul class="fp-list">
+        <li><a href="https://www.instagram.com/amazonthedog__" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span><b>Instagram</b><small>@amazonthedog__</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.youtube.com/@AmazonTheDogDelivers" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9v6l5-3z"/></svg></span><span><b>YouTube</b><small>@AmazonTheDogDelivers</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.tiktok.com/@amazonthedog" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h3a4 4 0 0 0 4 4v3a7 7 0 0 1-4-1.3V15a6 6 0 1 1-6-6h.5v3.2A3 3 0 1 0 14 15z"/></svg></span><span><b>TikTok</b><small>@amazonthedog</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.facebook.com/amazonthedog" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></span><span><b>Facebook</b><small>facebook.com/amazonthedog</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.snapchat.com/@amazonthedog" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3c3 0 5 2.2 5 5.2v2.3l1.6-.5c.6-.2 1 .6.4 1l-1.8 1c.6 1.6 1.9 2.8 3.4 3.3.5.2.4.9-.1 1-1 .3-1.6.5-1.8 1.4-1.2-.1-2.3.1-3.4.9-.7.5-1.4.9-3.3.9s-2.6-.4-3.3-.9c-1.1-.8-2.2-1-3.4-.9-.2-.9-.8-1.1-1.8-1.4-.5-.1-.6-.8-.1-1 1.5-.5 2.8-1.7 3.4-3.3l-1.8-1c-.6-.4-.2-1.2.4-1l1.6.5V8.2C7 5.2 9 3 12 3z"/></svg></span><span><b>Snapchat</b><small>@amazonthedog</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://soundcloud.com/amazonthedog" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.4 7.6v10h7.9a3.4 3.4 0 0 0 .5-6.8 5.2 5.2 0 0 0-8.4-3.2zM8.3 8.9h1.1v8.7H8.3zM6.2 10.2h1.1v7.4H6.2zM4.1 11.6h1.1v6H4.1zM2 13.2h1.1v4.4H2z"/></svg></span><span><b>SoundCloud</b><small>@amazonthedog</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/company/amazonthedog" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></span><span><b>LinkedIn</b><small>Amazon the Dog</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        </ul>
+        <a class="fp-all" href="/follow/">Every channel + how to help →</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="smiles-top"><div class="wrap">
+  <div class="say">
+    <p class="eyebrow">The Million Smile Mission</p>
+    <h1>Are you in here?</h1>
+    <p class="lede"><strong data-smiles="total">6,407</strong> smiles so far, and every one has a number. If you smiled at me, you're a Mission Member. Spin through a few of my favorites, or look yours up. If you don't see your face, you're still in the count.</p>
+  </div>
+  <div class="rolo">
+    <div class="stage" id="stage" tabindex="0" role="group" aria-label="Smile Rolodex. Use the arrow keys to flip cards."><div class="base" aria-hidden="true"></div></div>
+    <div class="ctl"><button class="sbtn ghost" id="prev">Back</button><button class="sbtn" id="spin">Spin it</button><button class="sbtn ghost" id="next">Next smile</button></div>
+  </div>
+  <div class="tools">
+    <form class="find" id="find" novalidate>
+      <label class="sr" for="q">Smile number</label>
+      <input id="q" type="text" inputmode="numeric" autocomplete="off" placeholder="Smile number" aria-describedby="msg">
+      <button class="sbtn">Find it</button>
+    </form>
+    <p class="hint" id="msg" role="status">Any number from 5,001 to 6,407.</p>
+    <div class="row"><button class="sbtn dark" data-ask>Find yourself</button><button class="link" data-take>Take my photo down</button></div>
+  </div>
+</div></section>
+
+<section class="wall" id="members"><div class="wrap">
+  <div class="head"><div><h2>Mission Members</h2><p id="wallnote"></p></div>
+    <div class="chips"><button class="chip" id="vFaces" aria-pressed="true">A few favorites</button><button class="chip" id="vMore" aria-pressed="false">Every face</button><button class="chip" id="vAll" aria-pressed="false">Every number</button></div></div>
+  <ul class="sgrid" id="grid"></ul>
+  <div class="smore"><button class="sbtn ghost" id="more" hidden>Show 60 more</button></div>
+</div></section>
+
+<section class="band promise" id="ask"><div class="wrap">
+  <div class="txt"><h2>Kindness is free.</h2>
+    <p>If we met, your photos and video of our visit are yours. All of them, free, forever. Ask, and my dad finds our visit in the footage and sends you what he has.</p>
+    <p>You never know what someone is carrying. If my minute with you helped, keep the picture. Someone loves you, and you're in the count.</p>
+    <div class="row"><button class="sbtn" data-ask>Ask for my photos</button></div></div>
+  <img src="/img/cutout-400.webp" alt="Amazon the Dog, a black golden shepherd" width="400" height="537" loading="lazy">
+</div></section>
+
+<section class="tips kind" id="kind"><div class="wrap">
+  <div class="col"><h2>How we keep it kind</h2>
+    <ul><li>No names and no places. A number and a month, that's all.</li><li>If someone cried, that moment stays between us. It is never shown here.</li><li>We match visits by the clothes and the time. No face recognition.</li><li>Want your photo down, or your child's? Show us it's you and it comes down. No reason needed. Your smile still counts.</li></ul>
+    <button class="link" data-take>Take my photo down</button></div>
+</div></section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Amazon the Dog · Shepherd strength. Golden heart.</span>
+    <span class="links">
+      <a href="https://www.instagram.com/amazonthedog__" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@AmazonTheDogDelivers" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@amazonthedog" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/amazonthedog" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.snapchat.com/@amazonthedog" target="_blank" rel="noopener">Snapchat</a>
+      <a href="https://www.linkedin.com/company/amazonthedog" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://soundcloud.com/amazonthedog" target="_blank" rel="noopener">SoundCloud</a>
+    </span>
+    <span>A family dog. Not affiliated with Amazon.com, Inc. · <a href="/follow/">Follow</a> · <a href="/privacy.html">Privacy</a></span>
+  </div>
+</footer>
+
+<dialog id="dCard" aria-labelledby="dCardT"><div class="dlg" data-clarity-mask="true"></div></dialog>
+<dialog id="dAsk" aria-labelledby="dAskT"><div class="dlg" data-clarity-mask="true"></div></dialog>
+<dialog id="dTake" aria-labelledby="dTakeT"><div class="dlg" data-clarity-mask="true"></div></dialog>
+
+
+<script type="application/json" id="smiles-config">{"total": 6407, "first": 5001, "off": [5462, 5561], "photos": "https://amazonthedog.github.io/smile-photos/", "form": "https://script.google.com/macros/s/AKfycbzD1TBFujLt6Z2s7EpBR_DQljs2eO07DXZunO2_CpzZqP57M33fIWAQ8QNmk33h6AI6/exec", "start": 6042, "months": ["December 2026", "November 2026", "October 2026", "Before October 2026"]}</script>
+<script type="application/json" id="smiles-members">[{"n":5006,"a":[5007,5012,5013,5019,5025,5026,5029,5030,5033,5034,5035,5036,5037,5041,5053,5055,5057,5068,5072,5073,5075,5086,5091,5093,5100,5113,5123,5125,5126,5133,5139,5141,5167,5177,5184,5194,5195,5197,5198,5200,5206,5208,5209,5210,5211,5212,5222,5224,5226,5227,5228,5239,5240,5241,5242,5243,5245,5246,5252,5258,5268,5272,5274,5278,5279,5280,5283,5288,5307,5308,5309,5322,5326,5341,5364,5369,5400,5401,5402,5411,5413,5421,5422,5565,5584,5585,5593,5594,5595,5597,5598,5604,5605,5610,5617,5619,5622,5639,5667,5678,5693,5737,5746,5754,5763,5773,5830,5881,5939,5956,5964,5970,5980,5981,5986,5988,6047,6050,6055,6062,6079,6091,6096,6105,6112,6123,6130,6140,6144,6149,6155,6158,6163,6209,6210,6224,6247,6256,6260,6288,6332,6333,6373,6392],"m":"Since June 2026","l":"Dad","f":1},{"n":5008,"m":"June 2026","a":[5009,5010,5011,5020,5021,5022,5023,5024,5028]},{"n":5014,"a":[5015,5016,5017,5018,5027,5071,5074,5088,5140,5234,5235,5236,5237,5244,5273,5275,5276,5277,5281,5282,5285,5287,5601,5611,5612,5755,6156,6164,6193,6211,6220,6246,6250,6255,6281],"m":"Since June 2026","l":"Big sister","f":1},{"n":5031,"m":"October 2026"},{"n":5032,"m":"October 2026"},{"n":5038,"m":"October 2026"},{"n":5042,"m":"October 2026","a":[5045]},{"n":5043,"m":"October 2026","f":1},{"n":5047,"m":"October 2026","f":1},{"n":5048,"m":"October 2026","a":[5050,5051],"f":1},{"n":5058,"m":"October 2026"},{"n":5064,"m":"October 2026","f":1},{"n":5065,"m":"October 2026","f":1},{"n":5070,"m":"October 2026"},{"n":5076,"m":"October 2026"},{"n":5077,"m":"October 2026"},{"n":5080,"m":"October 2026"},{"n":5082,"m":"October 2026","f":1},{"n":5084,"m":"October 2026"},{"n":5089,"m":"October 2026"},{"n":5092,"m":"October 2026"},{"n":5114,"m":"October 2026"},{"n":5117,"m":"October 2026","a":[5118],"f":1},{"n":5121,"m":"October 2026","a":[5122],"f":1},{"n":5127,"m":"November 2026","a":[5128]},{"n":5129,"m":"November 2026","a":[5132]},{"n":5131,"m":"November 2026","f":1},{"n":5134,"m":"November 2026","a":[5135,5136,5137,5213,5215,5216,5217,5218,5219,5220,5225]},{"n":5143,"m":"November 2026","a":[5147,5148,5159],"f":1},{"n":5144,"m":"November 2026","a":[5145,5149,5152,5158]},{"n":5146,"m":"November 2026","a":[5153]},{"n":5150,"m":"November 2026","a":[5154,5157],"f":1},{"n":5163,"m":"November 2026"},{"n":5164,"m":"November 2026"},{"n":5169,"m":"November 2026"},{"n":5175,"m":"November 2026","a":[5176,5179],"f":1},{"n":5180,"m":"November 2026","a":[5182],"f":1},{"n":5181,"m":"November 2026","a":[5183]},{"n":5186,"m":"November 2026"},{"n":5189,"m":"November 2026"},{"n":5191,"m":"November 2026"},{"n":5193,"m":"November 2026"},{"n":5196,"m":"November 2026","f":1},{"n":5201,"m":"November 2026","a":[5204,5205,5207]},{"n":5202,"m":"November 2026"},{"n":5214,"m":"November 2026","a":[5221,5223]},{"n":5238,"m":"November 2026"},{"n":5249,"m":"November 2026","f":1},{"n":5250,"m":"November 2026"},{"n":5253,"m":"November 2026","a":[5255],"f":1},{"n":5254,"m":"November 2026","a":[5256]},{"n":5257,"m":"November 2026"},{"n":5259,"m":"November 2026","f":1},{"n":5260,"m":"November 2026","f":1},{"n":5263,"m":"November 2026","f":1},{"n":5264,"m":"November 2026"},{"n":5265,"m":"November 2026"},{"n":5266,"m":"November 2026"},{"n":5269,"m":"November 2026"},{"n":5270,"m":"November 2026"},{"n":5271,"m":"November 2026"},{"n":5289,"m":"November 2026","a":[5291,5292,5294,5295,5297,5298,5302,5304,5306,5312]},{"n":5290,"m":"November 2026","a":[5293,5296,5301]},{"n":5311,"m":"November 2026"},{"n":5314,"m":"November 2026"},{"n":5316,"m":"November 2026","f":1},{"n":5318,"m":"November 2026"},{"n":5321,"m":"November 2026"},{"n":5323,"m":"November 2026"},{"n":5324,"m":"November 2026","f":1},{"n":5327,"m":"November 2026"},{"n":5328,"m":"November 2026"},{"n":5329,"m":"November 2026"},{"n":5330,"m":"November 2026","a":[5333],"f":1},{"n":5331,"m":"November 2026","a":[5332]},{"n":5335,"m":"November 2026"},{"n":5336,"m":"November 2026"},{"n":5344,"m":"November 2026","a":[5346]},{"n":5345,"m":"November 2026"},{"n":5350,"m":"November 2026","a":[5352,5354,5358,5361],"f":1},{"n":5351,"m":"November 2026","a":[5355,5360,5363]},{"n":5353,"m":"November 2026","a":[5356,5359,5362]},{"n":5357,"m":"November 2026"},{"n":5366,"m":"November 2026"},{"n":5370,"m":"November 2026"},{"n":5371,"m":"November 2026","a":[5373]},{"n":5372,"m":"November 2026"},{"n":5375,"m":"November 2026"},{"n":5376,"m":"November 2026"},{"n":5378,"m":"November 2026"},{"n":5379,"m":"November 2026","a":[5384],"f":1},{"n":5380,"m":"November 2026","a":[5383],"f":1},{"n":5381,"m":"November 2026","a":[5382]},{"n":5387,"m":"November 2026","a":[5390],"f":1},{"n":5388,"m":"November 2026","a":[5389]},{"n":5396,"m":"November 2026"},{"n":5398,"m":"November 2026"},{"n":5399,"m":"November 2026","f":1},{"n":5403,"m":"November 2026","a":[5404]},{"n":5405,"m":"November 2026"},{"n":5407,"m":"November 2026","f":1},{"n":5408,"m":"November 2026"},{"n":5409,"m":"November 2026"},{"n":5438,"m":"November 2026","a":[5439]},{"n":5452,"m":"November 2026","a":[5454,5456]},{"n":5618,"m":"November 2026"},{"n":5628,"m":"November 2026"},{"n":5637,"m":"November 2026"},{"n":5644,"m":"November 2026","a":[5645]},{"n":5646,"m":"November 2026","a":[5648]},{"n":5653,"m":"November 2026","a":[5659,5661]},{"n":5655,"m":"November 2026","a":[5687,5688]},{"n":5656,"m":"November 2026"},{"n":5666,"m":"November 2026"},{"n":5668,"m":"November 2026"},{"n":5671,"m":"November 2026","a":[5674]},{"n":5672,"m":"November 2026","a":[5675]},{"n":5673,"m":"November 2026","f":1},{"n":5676,"m":"November 2026"},{"n":5680,"m":"November 2026"},{"n":5684,"m":"November 2026","a":[5685]},{"n":5689,"m":"November 2026"},{"n":5692,"m":"November 2026"},{"n":5694,"m":"November 2026","a":[5701]},{"n":5695,"m":"November 2026","a":[5700,5703]},{"n":5696,"m":"November 2026"},{"n":5697,"m":"November 2026"},{"n":5699,"m":"November 2026","f":1},{"n":5702,"m":"November 2026","a":[5704]},{"n":5706,"m":"November 2026","f":1},{"n":5721,"m":"November 2026"},{"n":5723,"m":"November 2026"},{"n":5724,"m":"November 2026"},{"n":5726,"m":"November 2026","f":1},{"n":5727,"m":"November 2026","f":1},{"n":5729,"m":"November 2026"},{"n":5730,"m":"November 2026"},{"n":5734,"m":"November 2026","f":1},{"n":5735,"m":"November 2026","f":1},{"n":5738,"m":"November 2026"},{"n":5740,"m":"November 2026","f":1},{"n":5757,"m":"November 2026","f":1},{"n":5761,"m":"November 2026","a":[5765,5768,5770]},{"n":5762,"m":"November 2026","a":[5764,5766,5767,5771],"f":1},{"n":5774,"m":"November 2026"},{"n":5776,"m":"November 2026","f":1},{"n":5778,"m":"November 2026"},{"n":5779,"m":"November 2026"},{"n":5780,"m":"November 2026"},{"n":5781,"m":"November 2026"},{"n":5784,"m":"November 2026","f":1},{"n":5785,"m":"November 2026"},{"n":5787,"m":"November 2026","f":1},{"n":5788,"m":"November 2026"},{"n":5789,"m":"November 2026"},{"n":5790,"m":"November 2026"},{"n":5792,"m":"November 2026"},{"n":5795,"m":"November 2026"},{"n":5797,"m":"November 2026"},{"n":5799,"m":"November 2026"},{"n":5800,"m":"November 2026"},{"n":5801,"m":"November 2026","f":1},{"n":5802,"m":"November 2026"},{"n":5804,"m":"November 2026","a":[5805]},{"n":5806,"m":"November 2026","f":1},{"n":5807,"m":"November 2026"},{"n":5808,"m":"November 2026"},{"n":5810,"m":"November 2026","a":[5812]},{"n":5813,"m":"November 2026"},{"n":5814,"m":"November 2026","a":[5815]},{"n":5817,"m":"November 2026","a":[5818,5819]},{"n":5820,"m":"November 2026","f":1},{"n":5821,"m":"November 2026"},{"n":5822,"m":"November 2026","f":1},{"n":5823,"m":"November 2026"},{"n":5824,"m":"November 2026"},{"n":5825,"m":"November 2026","a":[5826,5827,5836]},{"n":5828,"m":"November 2026"},{"n":5832,"m":"November 2026","f":1},{"n":5833,"m":"November 2026"},{"n":5834,"m":"November 2026"},{"n":5838,"m":"November 2026","f":1},{"n":5841,"m":"November 2026"},{"n":5843,"m":"November 2026"},{"n":5844,"m":"November 2026","a":[5847,5849,5851],"f":1},{"n":5845,"m":"November 2026","f":1},{"n":5848,"m":"November 2026","a":[5852,5853,5854],"f":1},{"n":5855,"m":"November 2026"},{"n":5856,"m":"November 2026","f":1},{"n":5857,"m":"November 2026","f":1},{"n":5858,"m":"November 2026","a":[5860]},{"n":5859,"m":"November 2026"},{"n":5861,"m":"November 2026"},{"n":5862,"m":"November 2026"},{"n":5863,"m":"November 2026"},{"n":5865,"m":"November 2026","f":1},{"n":5867,"m":"November 2026"},{"n":5868,"m":"November 2026","f":1},{"n":5869,"m":"November 2026","a":[5874]},{"n":5871,"m":"November 2026","a":[5872]},{"n":5873,"m":"November 2026"},{"n":5876,"m":"November 2026","a":[5877],"f":1},{"n":5879,"m":"November 2026","f":1},{"n":5880,"m":"November 2026"},{"n":5882,"m":"November 2026","f":1},{"n":5883,"m":"November 2026"},{"n":5884,"m":"November 2026"},{"n":5885,"m":"November 2026"},{"n":5886,"m":"November 2026"},{"n":5888,"m":"November 2026"},{"n":5889,"m":"November 2026"},{"n":5890,"m":"November 2026","f":1},{"n":5891,"m":"November 2026","a":[5893],"f":1},{"n":5892,"m":"November 2026","a":[5898]},{"n":5894,"m":"November 2026"},{"n":5895,"m":"November 2026"},{"n":5896,"m":"November 2026"},{"n":5897,"m":"November 2026"},{"n":5900,"m":"November 2026"},{"n":5902,"m":"November 2026"},{"n":5903,"m":"November 2026","f":1},{"n":5904,"m":"November 2026"},{"n":5908,"m":"November 2026","a":[5922,5926,5927],"f":1},{"n":5909,"m":"November 2026","a":[5924,5925,5928,6037]},{"n":5910,"m":"November 2026"},{"n":5911,"m":"November 2026"},{"n":5912,"m":"November 2026"},{"n":5914,"m":"November 2026"},{"n":5915,"m":"November 2026"},{"n":5916,"m":"November 2026"},{"n":5918,"m":"November 2026","f":1},{"n":5920,"m":"November 2026"},{"n":5921,"m":"November 2026"},{"n":5934,"m":"November 2026"},{"n":5936,"m":"November 2026"},{"n":5937,"m":"November 2026"},{"n":5938,"m":"November 2026"},{"n":5941,"m":"November 2026"},{"n":5942,"m":"November 2026","f":1},{"n":5943,"m":"November 2026"},{"n":5945,"m":"November 2026"},{"n":5948,"m":"November 2026"},{"n":5949,"m":"November 2026","a":[5952]},{"n":5955,"m":"November 2026"},{"n":5957,"m":"November 2026"},{"n":5959,"m":"November 2026"},{"n":5960,"m":"November 2026","a":[6022,6026],"f":1},{"n":5961,"m":"November 2026","a":[5962,5969]},{"n":5965,"m":"November 2026","f":1},{"n":5966,"m":"November 2026","a":[6030]},{"n":5972,"m":"November 2026"},{"n":5973,"m":"November 2026"},{"n":5974,"m":"November 2026","f":1},{"n":5977,"m":"November 2026","a":[5984,5989]},{"n":5978,"m":"November 2026","a":[5982,5985,5991]},{"n":5979,"m":"November 2026"},{"n":5987,"m":"November 2026","a":[5992,6001,6002,6020,6021]},{"n":5990,"m":"November 2026","a":[6003,6019],"f":1},{"n":5994,"m":"November 2026","a":[5995],"f":1},{"n":5996,"m":"November 2026","a":[5999]},{"n":6000,"m":"November 2026"},{"n":6004,"m":"November 2026","a":[6006],"f":1},{"n":6005,"m":"November 2026"},{"n":6009,"m":"November 2026","f":1},{"n":6010,"m":"November 2026"},{"n":6013,"m":"November 2026"},{"n":6014,"m":"November 2026"},{"n":6017,"m":"November 2026","a":[6018]},{"n":6024,"m":"November 2026"},{"n":6027,"m":"November 2026"},{"n":6028,"m":"November 2026"},{"n":6031,"m":"November 2026"},{"n":6033,"m":"November 2026","a":[6034,6035],"f":1},{"n":6036,"m":"November 2026"},{"n":6038,"m":"November 2026"},{"n":6039,"m":"November 2026","a":[6045,6048,6075,6077,6088,6089,6111]},{"n":6040,"m":"November 2026","a":[6043]},{"n":6042,"m":"November 2026","a":[6046,6064,6082,6100,6114],"f":1},{"n":6044,"m":"November 2026","a":[6053,6056,6059,6061,6083,6086,6101,6106,6109],"f":1},{"n":6049,"m":"November 2026"},{"n":6054,"m":"November 2026","a":[6065,6066,6076]},{"n":6057,"m":"November 2026","a":[6058,6084,6087,6115,6116]},{"n":6063,"m":"November 2026"},{"n":6067,"m":"November 2026","a":[6099,6108],"f":1},{"n":6068,"m":"November 2026"},{"n":6069,"m":"November 2026","a":[6072]},{"n":6070,"m":"November 2026","a":[6073]},{"n":6080,"m":"November 2026"},{"n":6081,"m":"November 2026","a":[6090]},{"n":6097,"m":"November 2026"},{"n":6124,"m":"November 2026","f":1},{"n":6125,"m":"November 2026","f":1},{"n":6129,"m":"November 2026","a":[6137]},{"n":6134,"m":"November 2026"},{"n":6138,"m":"November 2026"},{"n":6139,"m":"November 2026"},{"n":6141,"m":"November 2026"},{"n":6142,"m":"November 2026"},{"n":6146,"m":"November 2026","a":[6150,6152]},{"n":6147,"m":"November 2026","a":[6148]},{"n":6151,"m":"November 2026","a":[6153]},{"n":6154,"m":"November 2026"},{"n":6157,"m":"November 2026"},{"n":6159,"m":"November 2026","a":[6161,6165]},{"n":6160,"m":"November 2026","a":[6162,6166],"f":1},{"n":6169,"m":"November 2026"},{"n":6171,"m":"November 2026"},{"n":6176,"m":"November 2026","f":1},{"n":6180,"m":"November 2026","a":[6182],"f":1},{"n":6181,"m":"November 2026"},{"n":6183,"m":"November 2026"},{"n":6185,"m":"November 2026","a":[6189,6276],"f":1},{"n":6186,"m":"November 2026","a":[6188,6274,6277]},{"n":6187,"m":"November 2026"},{"n":6191,"m":"November 2026","f":1},{"n":6192,"m":"November 2026","f":1},{"n":6194,"m":"November 2026"},{"n":6196,"m":"November 2026"},{"n":6197,"m":"November 2026","f":1},{"n":6198,"m":"November 2026","f":1},{"n":6199,"m":"November 2026","f":1},{"n":6200,"m":"November 2026","f":1},{"n":6201,"m":"November 2026"},{"n":6202,"m":"November 2026"},{"n":6205,"m":"November 2026","f":1},{"n":6206,"m":"November 2026","a":[6207]},{"n":6213,"m":"November 2026","f":1},{"n":6214,"m":"November 2026","f":1},{"n":6215,"m":"November 2026","f":1},{"n":6219,"m":"November 2026","f":1},{"n":6226,"m":"November 2026"},{"n":6227,"m":"November 2026"},{"n":6228,"m":"November 2026"},{"n":6229,"m":"November 2026","f":1},{"n":6231,"m":"November 2026"},{"n":6233,"m":"November 2026"},{"n":6235,"m":"November 2026","f":1},{"n":6237,"m":"November 2026","f":1},{"n":6238,"m":"November 2026"},{"n":6241,"m":"November 2026","a":[6245,6248],"f":1},{"n":6244,"m":"November 2026","f":1},{"n":6252,"m":"November 2026"},{"n":6253,"m":"November 2026"},{"n":6257,"m":"November 2026"},{"n":6261,"m":"November 2026"},{"n":6263,"m":"November 2026"},{"n":6267,"m":"November 2026"},{"n":6269,"m":"November 2026","f":1},{"n":6270,"m":"November 2026","f":1},{"n":6273,"m":"November 2026"},{"n":6279,"m":"November 2026"},{"n":6284,"m":"November 2026","f":1},{"n":6285,"m":"November 2026"},{"n":6286,"m":"November 2026"},{"n":6287,"m":"November 2026","a":[6290]},{"n":6289,"m":"November 2026","a":[6291]},{"n":6307,"m":"November 2026","f":1},{"n":6309,"m":"November 2026"},{"n":6312,"m":"November 2026"},{"n":6316,"m":"November 2026"},{"n":6318,"m":"November 2026"},{"n":6322,"m":"November 2026"},{"n":6323,"m":"November 2026"},{"n":6324,"m":"November 2026","f":1},{"n":6325,"m":"November 2026"},{"n":6327,"m":"November 2026","f":1},{"n":6334,"m":"November 2026","a":[6343]},{"n":6335,"m":"November 2026","a":[6342]},{"n":6338,"m":"November 2026"},{"n":6340,"m":"November 2026","f":1},{"n":6346,"m":"November 2026","a":[6348]},{"n":6349,"m":"November 2026"},{"n":6351,"m":"November 2026","f":1},{"n":6352,"m":"November 2026"},{"n":6353,"m":"November 2026"},{"n":6354,"m":"November 2026"},{"n":6355,"m":"November 2026"},{"n":6356,"m":"November 2026","a":[6357,6390]},{"n":6361,"m":"November 2026"},{"n":6362,"m":"November 2026","a":[6388],"f":1},{"n":6364,"m":"November 2026"},{"n":6365,"m":"November 2026","f":1},{"n":6366,"m":"November 2026"},{"n":6368,"m":"November 2026"},{"n":6370,"m":"November 2026","f":1},{"n":6371,"m":"November 2026","a":[6379]},{"n":6376,"m":"November 2026","f":1},{"n":6377,"m":"November 2026"},{"n":6378,"m":"November 2026","f":1},{"n":6382,"m":"November 2026"},{"n":6384,"m":"November 2026"},{"n":6391,"m":"November 2026","f":1},{"n":6394,"m":"November 2026"},{"n":6396,"m":"November 2026"},{"n":6397,"m":"November 2026","f":1},{"n":6398,"m":"November 2026"},{"n":6399,"m":"November 2026"},{"n":6402,"m":"November 2026"},{"n":6405,"m":"November 2026","f":1},{"n":6406,"m":"November 2026"}]</script>
+<script>
+(() => {
+  // Built by tools/build_smiles.py. TOTAL follows /smiles.json; the list of people is /smiles/members.json.
+  const CFG = JSON.parse(document.getElementById('smiles-config').textContent);
+  let TOTAL = CFG.total; const FIRST = CFG.first, OFF = CFG.off, PHOTOS = CFG.photos, FORM = CFG.form;
+  const MEMBERS = JSON.parse(document.getElementById('smiles-members').textContent).map(m => ({ n: m.n, also: m.a || [], month: m.m, label: m.l || 'Mission Member', fav: !!m.f }));
+  const track = (name, params) => { if (window.atdTrack) window.atdTrack(name, params || {}); else (window.atdQueue = window.atdQueue || []).push([name, params || {}]); };
+  const down = new Set(); // numbers Rob approved for takedown, read from the form script
+  const byN = new Map(MEMBERS.map(m => [m.n, m]));
+  const alias = new Map(); MEMBERS.forEach(m => m.also.forEach(a => alias.set(a, m.n)));
+  const f = n => n.toLocaleString('en-US');
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const SMILE = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="st" cx="50" cy="50" r="42"/><circle class="fl" cx="36" cy="42" r="5"/><circle class="fl" cx="64" cy="42" r="5"/><path class="st" d="M30 58c8 15 32 15 40 0"/></svg>';
+  const tint = n => `var(--t${n % 4 + 1})`;
+  const hasFace = n => byN.has(n) && !down.has(n);
+  const kind = n => hasFace(n) ? 'face' : (n >= OFF[0] && n <= OFF[1]) ? 'off' : 'counted';
+  const why = n => ({ off: "Off camera. Dad's best estimate from one very busy day.", counted: 'Counted. No clear photo yet.' }[kind(n)]);
+
+  /* ---------- Rolodex ---------- */
+  const shownMembers = () => MEMBERS.filter(m => !down.has(m.n)), favs = () => shownMembers().filter(m => m.fav).map(m => m.n);
+  let deck = favs(), pos = Math.max(0, deck.indexOf(CFG.start));
+  const stage = $('#stage'), cards = new Map();
+  function cardFor(n) {
+    const el = document.createElement('div'); el.className = 'card';
+    const face = hasFace(n), m = byN.get(n);
+    const extra = face ? `<b>${m.label}</b>${m.also.length ? `${m.also.length + 1} smiles<br>` : ''}` : '<b>Mission Member</b>';
+    el.innerHTML = `<span class="tab">${f(n)}</span><div class="pic ${face ? '' : 'no'}" ${face ? '' : `style="background:${tint(n)}"`}>${face ? `<img src="${PHOTOS}${n}.webp" alt="A Mission Member smiling down at Amazon" draggable="false">` : SMILE + `<span>${why(n)}</span>`}</div><div class="meta"><div class="num"><small>Smile no.</small>${f(n)}</div><div class="who">${extra}${face ? m.month : kind(n) === 'counted' ? 'Is this you?' : 'Were you there?'}</div></div>`;
+    el.querySelector('.tab').style.left = ['0%', '35%', '68%'][deck.indexOf(n) % 3];
+    return el;
+  }
+  let ready = false;
+  function layout() {
+    const keep = new Set();
+    for (let d = -2; d <= 4; d++) {
+      const n = deck[pos + d]; if (n === undefined) continue; keep.add(n);
+      let el = cards.get(n); if (!el) { el = cardFor(n); if (ready) el.style.opacity = 0; else el.style.transition = 'none'; stage.insertBefore(el, stage.firstChild); cards.set(n, el); el.getBoundingClientRect(); }
+      el.style.zIndex = 50 - Math.abs(d) - (d < 0 ? -10 : 0);
+      if (d < 0) { el.style.transform = `rotateX(${-96 + (d + 1) * 10}deg)`; el.style.opacity = 0; }
+      else { el.style.transform = `translateY(${-d * 13}px) translateZ(${-d * 26}px) rotateX(${d * 1.5}deg)`; el.style.opacity = d > 3 ? 0 : 1; }
+      el.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+      if (el.querySelector('.tab')) el.querySelector('.tab').style.left = ['0%', '35%', '68%'][(pos + d) % 3];
+    }
+    for (const [n, el] of cards) if (!keep.has(n)) { el.remove(); cards.delete(n); }
+    $('#prev').disabled = pos === 0; $('#next').disabled = pos === deck.length - 1;
+  }
+  const go = p => { pos = Math.max(0, Math.min(deck.length - 1, p)); layout(); };
+  function show(n) { // put a number on the front of the Rolodex, adding its card if it isn't in the deck
+    deck = favs(); if (!deck.includes(n)) { deck.push(n); deck.sort((a, b) => a - b); }
+    cards.forEach(el => el.remove()); cards.clear(); go(deck.indexOf(n));
+  }
+  $('#prev').onclick = () => go(pos - 1); $('#next').onclick = () => go(pos + 1);
+  let spinning = 0;
+  $('#spin').onclick = () => { track('smiles_spin');
+    clearInterval(spinning); const faces = deck.map((n, i) => i).filter(i => hasFace(deck[i]) && i !== pos); if (!faces.length) return;
+    const target = faces[Math.floor(Math.random() * faces.length)];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return go(target);
+    spinning = setInterval(() => { const left = target - pos; if (!left) return clearInterval(spinning); go(pos + Math.sign(left) * Math.max(1, Math.round(Math.abs(left) / 9))); }, 110);
+  };
+  stage.addEventListener('keydown', e => {
+    if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); go(pos + 1); }
+    if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); go(pos - 1); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(deck[pos]); }
+  });
+  let sy = null, sx = 0, moved = 0;
+  stage.addEventListener('pointerdown', e => { sy = e.clientY; sx = e.clientX; moved = 0; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', e => { if (sy === null) return; const dy = e.pointerType === 'touch' ? 0 : e.clientY - sy, dx = sx - e.clientX, m = Math.abs(dx) > Math.abs(dy) ? dx : dy; if (Math.abs(m) > 46) { go(pos + (m > 0 ? 1 : -1)); sy = e.clientY; sx = e.clientX; moved++; } });
+  stage.addEventListener('pointerup', e => { if (sy !== null && !moved && Math.abs(e.clientY - sy) < 10) openCard(deck[pos]); sy = null; });
+  stage.addEventListener('pointercancel', () => { sy = null; });
+
+  /* ---------- Search ---------- */
+  function say(t, err) { const m = $('#msg'); m.textContent = t; m.classList.toggle('err', !!err); }
+  function lookup(raw) {
+    const t = String(raw).replace(/[#,\s]/g, ''); const n = /^\d{1,7}$/.test(t) ? Number(t) : 0;
+    track('smiles_search', { search_result: !n ? 'not_a_number' : n < FIRST ? 'before_gallery' : n > TOTAL ? 'not_yet' : alias.has(n) ? 'same_person' : kind(n) });
+    if (!n) return say(`Type a number from ${f(FIRST)} to ${f(TOTAL)}.`, true);
+    if (n < FIRST) return say(`The gallery starts at smile ${f(FIRST)}. My first 5,000 came before I wore a camera.`);
+    if (n > TOTAL) return say(`Smile ${f(n)} hasn't happened yet. Come find me and it could be yours.`);
+    if (alias.has(n)) { const first = alias.get(n), who = byN.get(first).label; show(first); return say(who !== 'Mission Member' ? `Smile ${f(n)} was ${who === 'Dad' ? 'Dad' : 'my big sister'}, so it lives on one card.` :`Smile ${f(n)} is the same person as ${f(first)}, so it lives on one card.`); }
+    show(n);
+    const fam = byN.get(n), name = fam && fam.label !== 'Mission Member' ? fam.label : '';
+    say({ face: name ? `That's ${name === 'Dad' ? 'Dad' : 'my big sister'}, ${fam.also.length + 1} smiles and counting.` : `Here's smile ${f(n)}. Is this you? Tap the card.`, off: `Smile ${f(n)} was off camera. If you were there, tell my dad.`, counted: `Smile ${f(n)} is counted. If it's you, ask for your photos.` }[kind(n)]);
+  }
+  $('#find').addEventListener('submit', e => { e.preventDefault(); lookup($('#q').value); });
+
+  /* ---------- Wall ---------- */
+  let view = 'faces', shown = 60;
+  function tile(n) {
+    const li = document.createElement('li'), b = document.createElement('button'), face = hasFace(n);
+    b.className = 'stile' + (face ? '' : ' no'); b.type = 'button'; b.setAttribute('aria-label', `Smile ${f(n)}${face ? '' : ', no photo shown'}`);
+    b.innerHTML = face ? `<img src="${PHOTOS}${n}.webp" alt="" loading="lazy"><span class="n">${f(n)}</span>` : `${SMILE}<span class="n">${f(n)}</span>`;
+    if (!face) b.style.background = tint(n);
+    b.onclick = () => openCard(n); li.append(b); return li;
+  }
+  function wall() {
+    const g = $('#grid'); g.textContent = ''; let list, note;
+    if (view === 'faces') { list = favs().slice().reverse(); note = `${f(TOTAL)} smiles so far. These are a few of my favorites.`; }
+    else if (view === 'more') { list = shownMembers().map(m => m.n).reverse(); note = 'One card per person, newest first. Not everyone looks up long enough for a picture. If you don\'t see your face, you\'re still in the count.'; }
+    else { list = []; for (let n = TOTAL; n >= FIRST && list.length <= shown; n--) if (!alias.has(n)) list.push(n); note = 'Every number, newest first. A plain tile means there\'s no clear photo, or someone asked us to take it down.'; }
+    list.slice(0, shown).forEach(n => g.append(tile(n))); $('#more').hidden = list.length <= shown; $('#wallnote').textContent = note;
+    $('#vFaces').setAttribute('aria-pressed', view === 'faces'); $('#vMore').setAttribute('aria-pressed', view === 'more'); $('#vAll').setAttribute('aria-pressed', view === 'all');
+  }
+  [['#vFaces', 'faces'], ['#vMore', 'more'], ['#vAll', 'all']].forEach(([id, v]) => { $(id).onclick = () => { view = v; shown = 60; wall(); track('smiles_view', { smiles_view: v }); }; });
+  $('#more').onclick = () => { shown += 60; wall(); track('smiles_more', { smiles_view: view }); };
+
+  /* ---------- Card, request, takedown ---------- */
+  const dl = { card: $('#dCard'), ask: $('#dAsk'), take: $('#dTake') };
+  const paint = (d, html) => { const b = d.querySelector('.dlg'); b.innerHTML = html; b.querySelectorAll('[data-close]').forEach(x => x.onclick = () => d.close()); d.scrollTop = 0; return b; };
+  Object.values(dl).forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+  const bar = (t, id) => `<div class="bar"><h3 id="${id}">${t}</h3><button class="x" data-close aria-label="Close">&times;</button></div>`;
+  function openCard(n) {
+    track('member_open', { member_kind: kind(n) });
+    const m = byN.get(n), face = hasFace(n);
+    const b = paint(dl.card, bar(face ? m.label : kind(n) === 'counted' ? 'Counted' : 'Off camera', 'dCardT') +
+      `<div class="big"><div class="pic" style="background:${tint(n)}">${face ? `<img src="${PHOTOS}${n}.webp" alt="A Mission Member smiling down at Amazon">` : SMILE}</div><div class="act"><div><span class="sub">Smile no.</span><div class="nn">${f(n)}</div></div><p class="sub">${face ? m.month : why(n)}</p>${face && m.also.length ? `<p class="sub">${m.also.length > 8 ? `${m.also.length + 1} smiles and counting. The latest is ${f(m.also[m.also.length - 1])}.` : `${m.also.length + 1} smiles in one day: ${[n, ...m.also].map(f).join(', ')}. I remember all of them.`}</p>` : ''}</div></div>
+      ${m && m.label !== 'Mission Member' ? '' : `<div class="act"><button class="sbtn" id="me">This is me. Send my photos, free</button><button class="sbtn ghost" id="sh">Send this smile to a friend</button>${face ? '<button class="link" id="off">Take my photo down</button>' : ''}</div>`}`);
+    const q = k => b.querySelector(k); if (q('#me')) q('#me').onclick = () => { dl.card.close(); ask(n); };
+    if (q('#sh')) q('#sh').onclick = async e => { const url = `https://amazonthedog.com/smiles/#n-${n}`; track('member_share'); try { if (navigator.share) await navigator.share({ title: 'Amazon the Dog', text: `Smile number ${f(n)}`, url }); else { await navigator.clipboard.writeText(url); e.target.textContent = 'Link copied'; } } catch (x) { if (x && x.name !== 'AbortError') e.target.textContent = url; } };
+    if (q('#off')) q('#off').onclick = () => { dl.card.close(); take(n); };
+    dl.card.showModal();
+  }
+  let A = {};
+  function ask(n) { track('photo_request_open'); A = { num: n || '', when: '', wear: '', who: '', place: '', email: '', age: '', show: '', site: '' }; step1(); dl.ask.showModal(); }
+  const grab = b => b.querySelectorAll('[name]').forEach(i => { if (i.type === 'radio') { if (i.checked) A[i.name] = i.value; } else A[i.name] = i.value.trim(); });
+  async function send(btn, data, box) {      // resolves true only when the form script says it saved the request
+    if (CFG.preview) return true;
+    const err = box.querySelector('.err') || box.appendChild(Object.assign(document.createElement('p'), { className: 'hint err' })), label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending'; err.textContent = '';
+    try {
+      if (!FORM) throw new Error('no form');
+      const r = await fetch(FORM, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+      const j = await r.json(); if (!j.ok) throw new Error(j.error || 'refused');
+      return true;
+    } catch (e) {
+      btn.disabled = false; btn.textContent = label;
+      err.innerHTML = 'That didn\'t go through. Try again, or message <a href="https://www.instagram.com/amazonthedog__" target="_blank" rel="noopener">@amazonthedog__ on Instagram</a> with the same details.';
+      track('smiles_form_error', { form_kind: data.kind });
+      return false;
+    }
+  }
+  const steps = k => `<div class="steps" aria-label="Step ${k} of 3">${[1, 2, 3].map(i => `<i class="${i <= k ? 'on' : ''}"></i>`).join('')}</div>`;
+  function step1(err) {
+    const opt = ['', ...CFG.months, "I'm not sure"];
+    const b = paint(dl.ask, bar('Find yourself', 'dAskT') + steps(1) + `<p class="sub">Tell my dad enough to spot you in the footage. Only he reads this.</p>
+      <div class="fld"><label for="aNum">Your smile number</label><input id="aNum" name="num" type="text" inputmode="numeric" value="${A.num ? f(+A.num) || esc(A.num) : ''}" placeholder="Leave blank if you don't know"></div>
+      <div class="two"><div class="fld"><label for="aWhen">When we met</label><select id="aWhen" name="when">${opt.map(o => `<option ${o === A.when ? 'selected' : ''} value="${esc(o)}">${o || 'Choose one'}</option>`).join('')}</select></div>
+      <div class="fld"><label for="aPlace">Where we met</label><input id="aPlace" name="place" type="text" value="${esc(A.place)}" placeholder="For Dad only, never shown"></div></div>
+      <div class="fld"><label for="aWear">What you were wearing</label><input id="aWear" name="wear" type="text" value="${esc(A.wear)}" placeholder="Green jacket, glasses, hair up" aria-describedby="aWearH"><small id="aWearH">This is the best clue there is. It is how Dad finds you.</small></div>
+      <div class="fld"><label for="aWho">Who you were with</label><input id="aWho" name="who" type="text" value="${esc(A.who)}" placeholder="My two kids, or nobody"></div>
+      <input class="sr" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" value=""><p class="hint err" role="alert">${err || ''}</p><div class="row"><button class="sbtn" id="go">Next</button></div>`);
+    b.querySelector('#go').onclick = () => { grab(b); A.num = String(A.num).replace(/[#,\s]/g, '');
+      if (A.num && !(+A.num >= FIRST && +A.num <= TOTAL)) return step1(`That number should be from ${f(FIRST)} to ${f(TOTAL)}. Or leave it blank.`);
+      if (!A.when || !A.wear) return step1('Add when we met and what you were wearing, so Dad can find you.'); step2(); };
+  }
+  function step2(err) {
+    const r = (name, v, t) => `<label class="opt"><input type="radio" name="${name}" value="${v}" ${A[name] === v ? 'checked' : ''}><span>${t}</span></label>`;
+    const b = paint(dl.ask, bar('Where to send them', 'dAskT') + steps(2) +
+      `<div class="fld"><label for="aMail">Email</label><input id="aMail" name="email" type="email" value="${esc(A.email)}" autocomplete="off" placeholder="you@example.com"><small>Used once, to send your photos. No list, no newsletter.</small></div>
+      <fieldset class="fld"><legend>Who is in the photo?</legend>${r('age', 'me', "Me, and I'm 18 or older")}${r('age', 'child', "My child. I'm the parent or guardian")}</fieldset>
+      <fieldset class="fld"><legend>Can we show it in the gallery?</legend>${r('show', 'no', 'No. Just send me my photos')}${r('show', 'yes', 'Yes, show it with the number. No name, no place')}</fieldset>
+      <p class="hint err" role="alert">${err || ''}</p><div class="row"><button class="sbtn" id="go">Review</button><button class="sbtn ghost" id="bk">Back</button></div>`);
+    b.querySelector('#bk').onclick = () => { grab(b); step1(); };
+    b.querySelector('#go').onclick = () => { grab(b); if (!/^\S+@\S+\.\S+$/.test(A.email)) return step2('Add an email address so Dad can send your photos.'); if (!A.age) return step2('Choose who is in the photo.'); if (!A.show) return step2('Choose whether we can show it. Either answer is fine.'); step3(); };
+  }
+  function sumHTML() { return `<div class="sum"><div><b>Number:</b> ${A.num ? f(+A.num) : 'not sure'}</div><div><b>When:</b> ${esc(A.when)}</div><div><b>Where (private):</b> ${esc(A.place || 'not given')}</div><div><b>Wearing:</b> ${esc(A.wear)}</div><div><b>With:</b> ${esc(A.who || 'not given')}</div><div><b>Send to:</b> ${esc(A.email)}</div><div><b>In the photo:</b> ${A.age === 'me' ? 'an adult, asking for themself' : 'a child, parent asking'}</div><div><b>Show in gallery:</b> ${A.show === 'yes' ? 'yes' : 'no'}</div></div>`; }
+  function step3() {
+    const b = paint(dl.ask, bar('Look it over', 'dAskT') + steps(3) + sumHTML() + `<div class="row"><button class="sbtn" id="go">Send to Dad</button><button class="sbtn ghost" id="bk">Back</button></div>`);
+    b.querySelector('#bk').onclick = () => step2();
+    b.querySelector('#go').onclick = async ev => {
+      if (!await send(ev.target, { kind: 'photos', num: A.num, when: A.when, place: A.place, wear: A.wear, who: A.who, email: A.email, age: A.age, show: A.show, site: A.site }, b)) return;
+      track('photo_request_send', { has_number: A.num ? 'yes' : 'no', show_in_gallery: A.show });
+      paint(dl.ask, bar('Dad has it', 'dAskT') + `<p>He finds our visit in the footage, so give him up to 7 days. You'll get a private link with every photo and video he has of you. It's free. Kindness is free.</p><p class="sub">If you ever want to send a treat back, there's a <a href="https://amazonthedog.gumroad.com/l/next-treat" target="_blank" rel="noopener">tip page</a>. It's never needed.</p><div class="row"><button class="sbtn" data-close>Done</button></div>`); };
+  }
+  function take(n, err, keep) {
+    const v = keep || { n: n ? f(n) : '', who: '', when: '', wear: '', more: '', email: '' };
+    const r = (val, t) => `<label class="opt"><input type="radio" name="tw" value="${val}" ${v.who === val ? 'checked' : ''}><span>${t}</span></label>`;
+    const i = (id, label, key, ph, type = 'text') => `<div class="fld"><label for="${id}">${label}</label><input id="${id}" data-k="${key}" type="${type}" value="${esc(v[key])}" placeholder="${ph}" autocomplete="off"></div>`;
+    const b = paint(dl.take, bar('Take my photo down', 'dTakeT') + `<p class="sub">No reason needed. My dad just has to know it's really you, so tell him what you remember and he checks it against the video.</p>
+      ${i('tNum', 'Smile number', 'n', '6,040')}
+      <fieldset class="fld"><legend>Who is in the photo?</legend>${r('me', 'Me')}${r('child', "My child. I'm the parent or guardian")}</fieldset>
+      <div class="two">${i('tWhen', 'When and where we met', 'when', 'A Friday, at the mall')}${i('tWear', 'What you were wearing', 'wear', 'White sweater, jeans')}</div>
+      ${i('tMore', "One thing the photo doesn't show", 'more', 'Who you were with, or what Amazon did')}
+      ${i('tMail', 'Email', 'email', 'you@example.com', 'email')}
+      <p class="hint err" role="alert">${err || ''}</p><div class="row"><button class="sbtn" id="go">Send to Dad</button><button class="sbtn ghost" data-close>Cancel</button></div>`);
+    b.querySelector('#go').onclick = async ev => {
+      const st = { who: (b.querySelector('[name=tw]:checked') || {}).value || '' }; b.querySelectorAll('[data-k]').forEach(x => st[x.dataset.k] = x.value.trim());
+      const num = Number(st.n.replace(/[#,\s]/g, '')) || 0;
+      if (num < FIRST || num > TOTAL) return take(0, `Add the number on the photo, from ${f(FIRST)} to ${f(TOTAL)}.`, st);
+      if (!st.who) return take(0, 'Choose who is in the photo.', st);
+      if (!st.when || !st.wear || !st.more) return take(0, 'Fill in all three details. They are how Dad knows it is you.', st);
+      if (!/^\S+@\S+\.\S+$/.test(st.email)) return take(0, 'Add an email address so Dad can answer.', st);
+      const first = alias.get(num) || num;
+      if (!await send(ev.target, { kind: 'takedown', num: first, who: st.who, when: st.when, wear: st.wear, more: st.more, email: st.email }, b)) return;
+      track('takedown_send');
+      paint(dl.take, bar('Dad has it', 'dTakeT') + `<p>He checks your details against the video and answers within 2 days. When they match, smile ${f(first)} loses its photo. The smile still counts.</p><div class="row"><button class="sbtn" data-close>Done</button></div>`);
+    };
+    if (!dl.take.open) { dl.take.showModal(); track('takedown_open'); }
+  }
+  document.querySelectorAll('[data-ask]').forEach(b => b.onclick = () => ask());
+  document.querySelectorAll('[data-take]').forEach(b => b.onclick = () => take());
+  // Follow the live total, drop anything taken down, and open a shared number (/smiles/#n-6042)
+  fetch('/smiles.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.total > TOTAL) { TOTAL = d.total; wall(); } }).catch(() => {});
+  if (FORM) fetch(FORM + '?list=down', { credentials: 'omit' }).then(r => r.json()).then(d => { (d.down || []).forEach(n => down.add(alias.get(n) || n)); if (d.down && d.down.length) { deck = favs(); pos = Math.min(pos, deck.length - 1); cards.forEach(el => el.remove()); cards.clear(); layout(); wall(); } }).catch(() => {});
+  const fromLink = () => { const m = location.hash.match(/^#n-(\d{4,7})$/); if (m) lookup(m[1]); };
+  addEventListener('hashchange', fromLink); setTimeout(fromLink, 0);
+  layout(); requestAnimationFrame(() => requestAnimationFrame(() => { ready = true; cards.forEach(el => el.style.transition = ''); })); wall();
+})();
+</script>
+<script src="/smile-counter.js" defer></script>
+<script src="/site-menu.js" defer></script>
+<script src="/analytics-events.js" defer></script>
+</body>
+</html>
