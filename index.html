@@ -256,6 +256,25 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .ev-invite h3 { font-size: var(--s4); }
 .ev-invite p { color: var(--muted); }
 
+/* Featured event: hand-placed above the calendar feed (outside the EVENTS markers), with a
+   matching pill at the top of the hero. Both remove themselves after data-until. */
+.hero-news { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; max-width: 560px; padding: 10px 16px 10px 10px; border-radius: 16px; background: var(--surface); color: var(--ink); border: 2px solid var(--pink-strong); box-shadow: 4px 4px 0 var(--pink-strong); text-decoration: none; font-weight: 600; line-height: 1.3; transition: transform .15s ease; }
+.hero-news:hover { transform: translateY(-2px); }
+.hero-news .when { font-family: var(--display); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; background: var(--pink-strong); color: var(--surface); padding: 5px 10px; border-radius: 999px; }
+.hero-news .what { flex: 1 1 220px; }
+.hero-news .go { font-family: var(--display); color: var(--pink-strong); white-space: nowrap; }
+.ev.ev-feature { grid-template-columns: minmax(0, 300px) 1fr; gap: 24px; align-items: center; margin-bottom: 16px; border: 2px solid var(--pink-strong); box-shadow: 4px 4px 0 var(--pink-strong); }
+.ev-photo { margin: 0; border-radius: 14px; overflow: hidden; background: var(--photo-b); aspect-ratio: 4 / 5; }
+.ev-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ev-feature .ev-body { gap: 8px; }
+.ev-tag { font-family: var(--display); font-weight: 600; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--pink-strong); }
+.ev-feature h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.ev-note { font-size: var(--s1); color: var(--muted); }
+@media (max-width: 720px) {
+  .ev.ev-feature { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
+  .ev-photo { max-width: 420px; width: 100%; }
+}
+
 /* The book */
 .book { background: var(--snow); }
 .book .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
@@ -547,6 +566,11 @@ footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
+        <a class="hero-news" href="#parade" data-until="2026-12-05T14:00:00-05:00">
+          <span class="when" data-today="Today · 10 AM" data-today-from="2026-12-05T00:00:00-05:00">Sat · Dec 5 · 10 AM</span>
+          <span class="what">Find her at the Shelby County Christmas Parade. Free smile stickers!</span>
+          <span class="go" aria-hidden="true">Details →</span>
+        </a>
         <p class="eyebrow">Smile visits · A little frisbee · 1,000,000 smiles</p>
         <h1><span>Same-day smiles.</span><span><span class="gold">$0 delivery fee.</span></span></h1>
         <p class="lede">Amazon the Dog is a gentle black golden shepherd. She goes where a friendly face helps, catches a little frisbee on the way, and counts every smile she gets. Come follow the count to one million.</p>
@@ -645,6 +669,32 @@ footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
         <h2 class="h2" id="events-title">Come get a smile in person.</h2>
         <p class="lede">Visits, read-alouds and events she'd love to see you at. New dates show up here on their own.</p>
       </div>
+      <!-- Featured event (hand-placed, outside the EVENTS markers so the calendar feed leaves it alone).
+           It removes itself after data-until; take it out of the file after the parade. -->
+      <article class="ev ev-feature" id="parade" data-until="2026-12-05T14:00:00-05:00">
+        <figure class="ev-photo"><picture><source type="image/avif" srcset="img/parade-dec5-480.avif 480w, img/parade-dec5-800.avif 800w, img/parade-dec5-1080.avif 1080w" sizes="(max-width: 720px) min(420px, calc(100vw - 92px)), 300px"><source type="image/webp" srcset="img/parade-dec5-480.webp 480w, img/parade-dec5-800.webp 800w, img/parade-dec5-1080.webp 1080w" sizes="(max-width: 720px) min(420px, calc(100vw - 92px)), 300px"><img src="img/parade-dec5-800.webp" width="1080" height="1350" alt="Parade card: Amazon, a big black fluffy dog, sits by a red Letters for Santa mailbox. Saturday, 10 AM. Find me at the Christmas Parade. Shelby County Christmas Parade, Main Street, Shelbyville. Free smile sticker." loading="lazy" decoding="async"></picture></figure>
+        <div class="ev-body">
+          <p class="ev-tag" data-today="Today" data-today-from="2026-12-05T00:00:00-05:00">This Saturday</p>
+          <h3>Shelby County Christmas Parade</h3>
+          <p class="ev-when"><time datetime="2026-12-05T10:00:00-05:00">Sat, Dec 5 · Starts at 10 AM</time></p>
+          <p class="ev-where">Main Street, Shelbyville, KY. The route runs from the Shelby County Public Schools Central Office to Main and 4th.</p>
+          <p class="ev-desc">Amazon is walking the parade route, and we're handing out free smile stickers. Every sticker has a QR code: scan it to track your smile on the Million Smile Mission. Bring the kids, wave from the curb and come say hi.</p>
+          <p class="ev-note">Hosted by the Shelby County Suburban Fire District.</p>
+          <p class="ev-links"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shelby+County+Christmas+Parade+with+Amazon+the+Dog&amp;dates=20261205T150000Z%2F20261205T170000Z&amp;details=Amazon+the+Dog+is+walking+the+parade+route+handing+out+free+smile+stickers.+Come+say+hi%21%0A%0AMore+at+https%3A%2F%2Famazonthedog.com%2F%23parade&amp;location=Main+Street%2C+Shelbyville%2C+KY+40065" target="_blank" rel="noopener">Add to my calendar</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Main+Street%2C+Shelbyville%2C+KY+40065" target="_blank" rel="noopener">Directions</a><a href="https://www.facebook.com/events/4774278332815130/" target="_blank" rel="noopener">Event page</a></p>
+        </div>
+      </article>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Shelby County Christmas Parade with Amazon the Dog","startDate":"2026-12-05T10:00:00-05:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","isAccessibleForFree":true,"location":{"@type":"Place","name":"Main Street, Shelbyville","address":{"@type":"PostalAddress","streetAddress":"Main Street","addressLocality":"Shelbyville","addressRegion":"KY","postalCode":"40065","addressCountry":"US"}},"image":"https://amazonthedog.com/img/parade-dec5-1080.webp","description":"Amazon the Dog is walking the Shelby County Christmas Parade route on Main Street in Shelbyville, handing out free smile stickers.","organizer":{"@type":"Organization","name":"Shelby County Suburban Fire District"},"performer":{"@id":"https://amazonthedog.com/#brand"},"url":"https://amazonthedog.com/#parade"}</script>
+      <script>
+      (function () {
+        var now = Date.now();
+        Array.prototype.forEach.call(document.querySelectorAll('[data-until]'), function (el) {
+          if (now > Date.parse(el.getAttribute('data-until'))) el.parentNode.removeChild(el);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-today]'), function (el) {
+          if (now >= Date.parse(el.getAttribute('data-today-from'))) el.textContent = el.getAttribute('data-today');
+        });
+      })();
+      </script>
       <!-- EVENTS:START -->
       <div class="ev-empty">
         <p class="ev-empty-title">New dates are on the way.</p>
