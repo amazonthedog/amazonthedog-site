@@ -127,6 +127,12 @@ h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; margin: 0;
 @media (min-width: 880px) { .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; row-gap: 22px; } .hero .say { grid-area: 2 / 1; } .hero .tools { grid-area: 3 / 1; } .hero .rolo { grid-area: 1 / 2 / -1 / 3; } }
 .say, .tools { display: grid; gap: 16px; align-content: center; }
 .say h1 { font-size: clamp(2.5rem, 8vw, 4.1rem); font-weight: 700; }
+.math { list-style: none; margin: 18px 0 0; padding: 0; max-width: 46ch; border-top: 1px solid var(--line); }
+.math li { display: grid; grid-template-columns: 5.6em 1fr; gap: 14px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.math li > b { font-family: var(--display); font-weight: 600; font-size: 1.2rem; text-align: right; white-space: nowrap; color: var(--ink); }
+.math li > span { font-size: .95rem; line-height: 1.4; color: var(--muted); }
+.math li > span strong { color: var(--ink); font-weight: 600; }
+.math li.sum > b { color: var(--green); }
 .say .lede { font-size: 1.125rem; color: var(--muted); max-width: 46ch; }
 .say .lede strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .find { display: flex; gap: 10px; max-width: 430px; }
@@ -305,7 +311,12 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   <div class="say">
     <p class="eyebrow">The Million Smile Mission</p>
     <h1>Are you in here?</h1>
-    <p class="lede"><strong data-smiles="in_person">6,608</strong> smiles in person so far, and every one has a number. If you smiled at me, you're a Mission Member. Spin through a few of my favorites, or look yours up. If you don't see your face, you're still in the count.</p>
+    <p class="lede">If you smiled at me, you're a Mission Member. Spin through a few of my favorites, or look yours up. If you don't see your face, you're still in the count.</p>
+    <ul class="math" aria-label="How the smile count adds up">
+      <li><b data-smiles="in_person">6,608</b><span><strong>In person.</strong> Every one has a smile number, up to #<span data-smiles="in_person">6,608</span>. That's where the cards come from.</span></li>
+      <li><b>+&nbsp;<span data-smiles="online">2,465</span></b><span><strong>Online.</strong> Every like, comment, share and save on my posts. No card, but each one counts.</span></li>
+      <li class="sum"><b data-smiles="total">9,073</b><span><strong>Smiles so far,</strong> on the way to 1,000,000. Online smiles are recounted every Sunday.</span></li>
+    </ul>
   </div>
   <div class="rolo">
     <div class="stage" id="stage" tabindex="0" role="group" aria-label="Smile Rolodex. Use the arrow keys to flip cards."><div class="base" aria-hidden="true"></div></div>
