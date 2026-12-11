@@ -2,7 +2,7 @@
 // Runs in GitHub Actions (.github/workflows/youtube-feed.yml). No API key needed: it reads the
 // channel's public RSS feed, and falls back to the public Shorts page when the feed is unavailable.
 // If both fail, the page is left exactly as it was.
-import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, unlink, access } from "node:fs/promises";
 import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -71,17 +71,41 @@ async function fromShortsPage() {
   return { source: "Shorts page", items };
 }
 
+// YouTube keeps several cover files for each Short. sardefault.jpg is the Short's cover as YouTube's
+// own Shorts tab shows it (Rob's designed cover when one was uploaded, 1080x1920). oardefault.jpg
+// is missing (404) for many Shorts with a custom cover and otherwise shows a video frame, so it is
+// only a fallback, then oar2.jpg (an auto frame). A file under 300 px wide is YouTube's gray
+// "no thumbnail" placeholder and is skipped.
+const COVER_FILES = ["sardefault", "oardefault", "oar2"];
+
+async function fetchCover(id, sharp) {
+  for (const f of COVER_FILES) {
+    try {
+      const res = await fetch(`https://i.ytimg.com/vi/${id}/${f}.jpg`, { headers: { "user-agent": UA } });
+      if (!res.ok) continue;
+      const buf = Buffer.from(await res.arrayBuffer());
+      const { width = 0 } = await sharp(buf).metadata();
+      if (width >= 300) return { file: f, buf };
+    } catch {}
+  }
+  return null;
+}
+
 async function saveThumb(id) {
   let sharp;
   try { sharp = (await import("sharp")).default; } catch { return false; }
-  const res = await fetch(`https://i.ytimg.com/vi/${id}/oardefault.jpg`, { headers: { "user-agent": UA } });
-  if (!res.ok) return false;
-  const buf = Buffer.from(await res.arrayBuffer());
+  const cover = await fetchCover(id, sharp);
+  if (!cover) {
+    // Keep the cover saved on an earlier run rather than showing a broken tile.
+    try { await access(path.join(IMG_DIR, `${id}-360.webp`)); await access(path.join(IMG_DIR, `${id}-720.webp`)); return true; }
+    catch { return false; }
+  }
   await mkdir(IMG_DIR, { recursive: true });
   for (const w of [360, 720]) {
-    await sharp(buf).resize({ width: w, height: Math.round(w * 16 / 9), fit: "cover" }).webp({ quality: 74 })
+    await sharp(cover.buf).resize({ width: w, height: Math.round(w * 16 / 9), fit: "cover" }).webp({ quality: 74 })
       .toFile(path.join(IMG_DIR, `${id}-${w}.webp`));
   }
+  if (cover.file !== "sardefault") console.log(`${id}: no Shorts cover yet, used ${cover.file}.jpg`);
   return true;
 }
 
@@ -90,7 +114,7 @@ function tile(v, local) {
   const views = v.viewsText || shortViews(v.views);
   const img = local
     ? `<img src="img/yt/${v.id}-360.webp" srcset="img/yt/${v.id}-360.webp 360w, img/yt/${v.id}-720.webp 720w" sizes="(max-width: 880px) 33vw, 180px" width="720" height="1280" alt="${esc(`YouTube Short from Amazon the Dog: ${title}`)}" loading="lazy" decoding="async">`
-    : `<img src="https://i.ytimg.com/vi/${v.id}/oardefault.jpg" width="1080" height="1920" alt="${esc(`YouTube Short from Amazon the Dog: ${title}`)}" loading="lazy" decoding="async">`;
+    : `<img src="https://i.ytimg.com/vi/${v.id}/sardefault.jpg" width="1080" height="1920" alt="${esc(`YouTube Short from Amazon the Dog: ${title}`)}" loading="lazy" decoding="async">`;
   return `        <a class="yt-tile" href="https://www.youtube.com/shorts/${esc(v.id)}" target="_blank" rel="noopener">
           ${img}
           <span class="yt-cap">${views ? `<b>${esc(views)}</b>` : ""}<span>${esc(title)}</span></span>
