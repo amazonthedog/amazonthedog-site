@@ -77,15 +77,29 @@ async function getPosts() {
     .slice(0, COUNT);
 }
 
+// Tiles are 3:4, the shape of Instagram's own profile grid (Rob, Dec 11, 2026). Square tiles cut the
+// headline off the designed reel covers. A 9:16 cover is cropped a little above center (216 px off the
+// top of 1920, 264 off the bottom) so the pink tag and the headline both stay whole. The "p" in the
+// file name means portrait; the old square files were <id>-400.webp and <id>-800.webp.
+async function portrait(buf, width) {
+  const { data, info } = await sharp(buf).rotate().toBuffer({ resolveWithObject: true });
+  let crop = sharp(data);
+  const tall = Math.round(info.width * 4 / 3);
+  if (info.height > tall) {
+    crop = crop.extract({ left: 0, top: Math.round((info.height - tall) * 0.45), width: info.width, height: tall });
+  }
+  return crop.resize(width, Math.round(width * 4 / 3), { fit: "cover" });
+}
+
 async function saveImages(post) {
-  const small = path.join(IMG_DIR, `${post.id}-400.webp`);
-  const large = path.join(IMG_DIR, `${post.id}-800.webp`);
+  const small = path.join(IMG_DIR, `${post.id}-p400.webp`);
+  const large = path.join(IMG_DIR, `${post.id}-p800.webp`);
   if ((await exists(small)) && (await exists(large))) return;
   const res = await fetch(post.image);
   if (!res.ok) throw new Error(`Image download failed for ${post.id}: ${res.status}`);
   const buf = Buffer.from(await res.arrayBuffer());
-  await sharp(buf).rotate().resize(800, 800, { fit: "cover" }).webp({ quality: 78 }).toFile(large);
-  await sharp(buf).rotate().resize(400, 400, { fit: "cover" }).webp({ quality: 74 }).toFile(small);
+  await (await portrait(buf, 800)).webp({ quality: 78 }).toFile(large);
+  await (await portrait(buf, 400)).webp({ quality: 74 }).toFile(small);
 }
 
 const ICON_REEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>';
@@ -100,7 +114,7 @@ function tile(post) {
   const badge = post.media_type === "VIDEO" ? `<span class="ig-badge">${ICON_REEL}</span>`
     : post.media_type === "CAROUSEL_ALBUM" ? `<span class="ig-badge">${ICON_ALBUM}</span>` : "";
   return `        <a class="ig-tile" href="${esc(post.permalink)}" target="_blank" rel="noopener">
-          <img src="img/ig/${post.id}-400.webp" srcset="img/ig/${post.id}-400.webp 400w, img/ig/${post.id}-800.webp 800w" sizes="(max-width: 880px) 33vw, 370px" width="800" height="800" alt="${esc(alt)}" loading="lazy" decoding="async">
+          <img src="img/ig/${post.id}-p400.webp" srcset="img/ig/${post.id}-p400.webp 400w, img/ig/${post.id}-p800.webp 800w" sizes="(max-width: 880px) 33vw, 370px" width="800" height="1067" alt="${esc(alt)}" loading="lazy" decoding="async">
           ${badge}<span class="ig-cap"><time datetime="${esc(post.timestamp)}">${esc(when)}</time>${text ? `<span>${esc(text)}</span>` : ""}</span>
         </a>`;
 }
@@ -132,7 +146,7 @@ const posts = await getPosts();
 await mkdir(IMG_DIR, { recursive: true });
 for (const p of posts) await saveImages(p);
 
-const keep = new Set(posts.flatMap((p) => [`${p.id}-400.webp`, `${p.id}-800.webp`]));
+const keep = new Set(posts.flatMap((p) => [`${p.id}-p400.webp`, `${p.id}-p800.webp`]));
 for (const f of await readdir(IMG_DIR)) if (!keep.has(f) && f.endsWith(".webp")) await unlink(path.join(IMG_DIR, f));
 
 const html = await readFile(PAGE, "utf8");
