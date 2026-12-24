@@ -149,9 +149,9 @@ h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; margin: 0;
 
 /* The Rolodex */
 .rolo { display: grid; justify-items: center; gap: 18px; touch-action: pan-y; min-width: 0; }
-.stage { position: relative; width: min(330px, 78vw); height: calc(min(330px, 78vw) * 1.5 + 66px); perspective: 1300px; perspective-origin: 50% 20%; cursor: grab; user-select: none; -webkit-user-select: none; }
+.stage { position: relative; width: var(--cw); height: calc(var(--cw) * 1.5 + 66px); perspective: 1300px; perspective-origin: 50% 20%; cursor: grab; user-select: none; -webkit-user-select: none; }
 .stage:active { cursor: grabbing; }
-.card { position: absolute; left: 0; right: 0; top: 66px; height: calc(min(330px, 78vw) * 1.5 - 26px); transform-origin: 50% 104%; transition: transform .42s cubic-bezier(.3,.9,.3,1), opacity .3s; background: var(--card); color: var(--card-ink); border-radius: 4px 14px 12px 12px; padding: 10px 10px 34px; display: grid; grid-template-rows: minmax(0,1fr) auto; gap: 8px; box-shadow: 0 18px 34px -20px rgba(0,0,0,.6), 0 0 0 1px var(--card-line); text-align: left; border: 0; width: 100%; cursor: inherit; }
+.card { position: absolute; left: 0; right: 0; top: 66px; height: calc(var(--cw) * 1.5 - 26px); transform-origin: 50% 104%; transition: transform .42s cubic-bezier(.3,.9,.3,1), opacity .3s; background: var(--card); color: var(--card-ink); border-radius: 4px 14px 12px 12px; padding: 10px 10px 34px; display: grid; grid-template-rows: minmax(0,1fr) auto; gap: 8px; box-shadow: 0 18px 34px -20px rgba(0,0,0,.6), 0 0 0 1px var(--card-line); text-align: left; border: 0; width: 100%; cursor: inherit; }
 .card .tab { position: absolute; bottom: calc(100% - 1px); height: 27px; padding: 3px 14px 0; min-width: 92px; text-align: center; border-radius: 9px 9px 0 0; background: var(--card); box-shadow: 0 -1px 0 0 var(--card-line); font-family: var(--display); font-weight: 600; font-size: .9375rem; font-variant-numeric: tabular-nums; }
 .card .pic { border-radius: 8px; overflow: hidden; background: #2A2D2A; min-height: 0; }
 .card .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; pointer-events: none; }
@@ -170,6 +170,21 @@ h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; margin: 0;
 .ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .ctl .sbtn { padding: 11px 18px; font-size: 1rem; }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+
+/* Number search on one-column screens: the box sits right above the Rolodex, and the card fits the screen. */
+.stage, .card { --cw: min(330px, 78vw); }
+@media (max-width: 879px) { @supports (height: 1svh) { .stage, .card { --cw: min(330px, 78vw, max(200px, calc((100svh - 200px) / 1.5))); } } }
+@media (max-height: 500px) {
+  @supports (height: 1svh) { .stage, .card { --cw: max(160px, calc((100svh - 100px) / 1.5)); } }
+  .card .num { font-size: 1.35rem; } .card .num small { font-size: .625rem; } .card .who { font-size: .6875rem; line-height: 1.25; }
+  .card .tab { min-width: 64px; padding-inline: 8px; } .card .pic.no { font-size: .8125rem; gap: 4px; padding: 8px; } .card .pic.no svg { width: 52px; height: 52px; }
+}
+.hero .say, .hero .tools { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 319px) { .find .sbtn { padding-inline: 16px; } header.top .mark { font-size: .95rem; } header.top .wrap { gap: 6px; } header.top .follow-toggle { padding: 9px 11px; } header.top .hdr-actions { gap: 6px; } }
+.found { margin: 0; max-width: 100%; text-align: center; font-weight: 600; font-size: 1rem; line-height: 1.4; }
+.found[hidden] { display: none; }
+@media (min-width: 880px) { .found { display: none; } }
+.ctl .sbtn[aria-disabled="true"] { opacity: .6; cursor: default; }
 
 /* Wall */
 .wall { padding-block: clamp(32px, 5vw, 56px); }
@@ -320,18 +335,19 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
       <li class="sum"><b data-smiles="total">11,613</b><span><strong>Smiles so far,</strong> on the way to 1,000,000. Online smiles are recounted every Sunday.</span></li>
     </ul>
   </div>
-  <div class="rolo">
-    <div class="stage" id="stage" tabindex="0" role="group" aria-label="Smile Rolodex. Use the arrow keys to flip cards."><div class="base" aria-hidden="true"></div></div>
-    <div class="ctl"><button class="sbtn ghost" id="prev">Back</button><button class="sbtn" id="spin">Spin it</button><button class="sbtn ghost" id="next">Next smile</button></div>
-  </div>
   <div class="tools">
     <form class="find" id="find" novalidate>
       <label class="sr" for="q">Smile number</label>
-      <input id="q" type="text" inputmode="numeric" autocomplete="off" placeholder="Smile number" aria-describedby="msg">
+      <input id="q" type="text" inputmode="numeric" enterkeyhint="search" autocomplete="off" placeholder="Smile number" aria-describedby="msg">
       <button class="sbtn">Find it</button>
     </form>
     <p class="hint" id="msg" role="status">Any number from 5,001 to 7,989 or a Smile Visit number like 10,890.</p>
     <div class="row"><button class="sbtn dark" data-ask>Find yourself</button><button class="link" data-take>Take my photo down</button></div>
+  </div>
+  <div class="rolo">
+    <p class="found" id="found" aria-hidden="true" hidden></p>
+    <div class="stage" id="stage" tabindex="0" role="group" aria-label="Smile Rolodex. Use the arrow keys to flip cards."><div class="base" aria-hidden="true"></div></div>
+    <div class="ctl"><button class="sbtn ghost" id="prev">Back</button><button class="sbtn" id="spin">Spin it</button><button class="sbtn ghost" id="next">Next smile</button></div>
   </div>
 </div></section>
 
@@ -426,49 +442,116 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
       if (d < 0) { el.style.transform = `rotateX(${-96 + (d + 1) * 10}deg)`; el.style.opacity = 0; }
       else { el.style.transform = `translateY(${-d * 13}px) translateZ(${-d * 26}px) rotateX(${d * 1.5}deg)`; el.style.opacity = d > 3 ? 0 : 1; }
       el.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+      el.style.pointerEvents = d === 0 ? '' : 'none'; // a flipped card is invisible but lies across the buttons, so it must never catch a click
       if (el.querySelector('.tab')) el.querySelector('.tab').style.left = ['0%', '35%', '68%'][(pos + d) % 3];
     }
     for (const [n, el] of cards) if (!keep.has(n)) { el.remove(); cards.delete(n); }
+    $('#found').style.visibility = 'hidden'; // the note is about the card that was here before
     $('#prev').disabled = pos === 0; $('#next').disabled = pos === deck.length - 1;
   }
   const go = p => { pos = Math.max(0, Math.min(deck.length - 1, p)); layout(); };
   function show(n) { // put a number on the front of the Rolodex, adding its card if it isn't in the deck
-    deck = favs(); if (!deck.includes(n)) deck = visitsFirst(deck.concat(n));
+    stopSpin(); deck = favs(); if (!deck.includes(n)) deck = visitsFirst(deck.concat(n));
     cards.forEach(el => el.remove()); cards.clear(); go(deck.indexOf(n));
   }
-  $('#prev').onclick = () => go(pos - 1); $('#next').onclick = () => go(pos + 1);
-  let spinning = 0;
-  $('#spin').onclick = () => { track('smiles_spin');
-    clearInterval(spinning); const faces = deck.map((n, i) => i).filter(i => hasFace(deck[i]) && i !== pos); if (!faces.length) return;
-    const target = faces[Math.floor(Math.random() * faces.length)];
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return go(target);
-    spinning = setInterval(() => { const left = target - pos; if (!left) return clearInterval(spinning); go(pos + Math.sign(left) * Math.max(1, Math.round(Math.abs(left) / 9))); }, 110);
+  $('#prev').onclick = () => { stopSpin(); go(pos - 1); }; $('#next').onclick = () => { stopSpin(); go(pos + 1); };
+
+  /* Spin it: deal from a shuffled bag, so nobody comes up twice until everyone has had a turn.
+     Each spin flips past a few people whose photos are already loaded and lands on the last one.
+     Then the Rolodex goes back to number order around that person, so Back and Next still make sense. */
+  const FLIPS = 10, spinBtn = $('#spin'), wait = ms => new Promise(r => setTimeout(r, ms));
+  let bag = [], spinId = 0, spinning = false, nextUp = null;
+  function draw() {
+    if (!bag.length) { bag = favs(); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } }
+    return bag.pop();
+  }
+  function deal() { // the next few people, with their photos on the way
+    const hand = [], tries = Math.min(FLIPS, Math.max(1, favs().length - 1));
+    for (let i = 0; i < tries * 3 && hand.length < tries; i++) { const n = draw(); if (n !== undefined && hasFace(n) && !hand.some(c => c.n === n)) hand.push({ n, ok: false }); }
+    hand.forEach(c => { const im = new Image(); c.im = im; c.done = new Promise(r => { im.onload = () => { c.ok = true; r(); }; im.onerror = r; }); im.src = `${PHOTOS}${c.n}.webp`; });
+    return hand;
+  }
+  function stopSpin() { // anything else the visitor does wins over a spin that is still going
+    spinId++; if (!spinning) return;
+    spinning = false; spinBtn.removeAttribute('aria-disabled');
+    const n = deck[pos]; deck = favs(); if (!deck.includes(n)) deck = visitsFirst(deck.concat(n)); pos = deck.indexOf(n); layout();
+  }
+  // Have the first few photos ready before anyone taps, unless the phone is saving data.
+  if (!(navigator.connection && navigator.connection.saveData)) addEventListener('load', () => setTimeout(() => { nextUp = nextUp || deal(); }, 1200));
+  spinBtn.onclick = async () => {
+    if (spinning) return;
+    track('smiles_spin'); const id = ++spinId, here = deck[pos]; spinning = true; spinBtn.setAttribute('aria-disabled', 'true');
+    const hand = (nextUp || deal()).filter(c => c.n !== here && hasFace(c.n)); nextUp = null;
+    await Promise.race([Promise.all(hand.map(c => c.done)), wait(700)]);
+    if (!hand.some(c => c.ok)) await Promise.race([...hand.map(c => c.done.then(() => c.ok ? 0 : wait(5000))), wait(5000)]);
+    if (id !== spinId) return;
+    let line = hand.filter(c => c.ok).map(c => c.n); if (!line.length) line = hand.slice(0, 1).map(c => c.n); // very slow line: still move on
+    const spare = hand.map(c => c.n).filter(n => !line.includes(n)); // not loaded yet, so they keep their turn
+    if (!line.length) { stopSpin(); return; }
+    const home = favs(), target = line[line.length - 1], at = home.indexOf(target);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bag.unshift(...spare, ...line.slice(0, -1)); nextUp = deal(); deck = home; pos = at; spinning = false; spinBtn.removeAttribute('aria-disabled'); return layout(); }
+    const after = home.slice(at + 1, at + 5).filter(n => n !== here); line = line.filter(n => !after.includes(n));
+    // Flip 0 to 2 fewer so the tabs line up with where they were and where they will be, and nothing jumps.
+    const over = (((line.length - at + pos) % 3) + 3) % 3; if (line.length > over + 1) spare.push(...line.splice(0, over));
+    bag.unshift(...spare); nextUp = deal();
+    const lead = 3 + pos % 3; deck = new Array(lead).concat(here, line, after); pos = lead; layout();
+    for (let i = 1; i <= line.length; i++) {
+      const slow = i / line.length; await wait(i === 1 ? 20 : 80 + 260 * slow * slow * slow);
+      if (id !== spinId) return; go(lead + i);
+    }
+    await wait(440); if (id !== spinId) return;
+    deck = home; pos = at; spinning = false; spinBtn.removeAttribute('aria-disabled'); layout();
   };
   stage.addEventListener('keydown', e => {
+    if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'Enter', ' '].includes(e.key)) stopSpin();
     if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); go(pos + 1); }
     if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); go(pos - 1); }
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(deck[pos]); }
   });
-  let sy = null, sx = 0, moved = 0;
-  stage.addEventListener('pointerdown', e => { sy = e.clientY; sx = e.clientX; moved = 0; stage.setPointerCapture(e.pointerId); });
+  let sy = null, sx = 0, moved = 0, downX = 0, downY = 0;
+  stage.addEventListener('pointerdown', e => { stopSpin(); sy = e.clientY; sx = e.clientX; moved = 0; downX = sx; downY = sy; stage.setPointerCapture(e.pointerId); });
   stage.addEventListener('pointermove', e => { if (sy === null) return; const dy = e.pointerType === 'touch' ? 0 : e.clientY - sy, dx = sx - e.clientX, m = Math.abs(dx) > Math.abs(dy) ? dx : dy; if (Math.abs(m) > 46) { go(pos + (m > 0 ? 1 : -1)); sy = e.clientY; sx = e.clientX; moved++; } });
-  stage.addEventListener('pointerup', e => { if (sy !== null && !moved && Math.abs(e.clientY - sy) < 10) openCard(deck[pos]); sy = null; });
+  stage.addEventListener('pointerup', () => { sy = null; });
+  stage.addEventListener('click', e => { if (!moved && Math.hypot(e.clientX - downX, e.clientY - downY) < 10) openCard(deck[pos]); });
   stage.addEventListener('pointercancel', () => { sy = null; });
 
   /* ---------- Search ---------- */
   function say(t, err) { const m = $('#msg'); m.textContent = t; m.classList.toggle('err', !!err); }
+  /* On a phone the Rolodex sits under the search box, so bring the card they asked for into view. */
+  const oneColumn = matchMedia('(max-width: 879px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const headerH = () => { const t = document.querySelector('.top'); return getComputedStyle(t).position === 'sticky' ? t.offsetHeight : 0; };
+  const seeH = () => window.visualViewport ? visualViewport.height : innerHeight; // what the phone keyboard leaves free
+  const inView = r => r.top >= headerH() && r.bottom <= seeH();
+  const slide = y => scrollBy({ top: y, behavior: calm.matches ? 'auto' : 'smooth' });
+  function reveal(text) {
+    const note = $('#found'); note.textContent = text; note.hidden = false; note.style.visibility = '';
+    if ((oneColumn.matches || matchMedia('(pointer: coarse)').matches) && document.activeElement === $('#q')) $('#q').blur(); // puts the phone keyboard away
+    const tabTop = () => stage.getBoundingClientRect().top + 36, cardEnd = () => stage.getBoundingClientRect().bottom - 30;
+    if (!oneColumn.matches && inView({ top: tabTop(), bottom: cardEnd() })) return;
+    // Start at the note when the whole card fits under it, or at the card itself on a short screen.
+    const off = () => { const n = note.getBoundingClientRect(), h = headerH(), fits = n.height && cardEnd() - n.top + 10 <= innerHeight - h; return (fits ? n.top - 10 : tabTop() - 4) - h; };
+    let moved = false; const stop = () => { moved = true; };
+    ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, stop, { once: true, passive: true }));
+    slide(off());
+    // The keyboard closing can move the page, so check once more when it has settled.
+    setTimeout(() => { if (!moved && Math.abs(off()) > 6) slide(off()); }, 900);
+  }
+  function miss(t, err = true) { // no card to show: keep the box and its answer in sight
+    say(t, err); if (!inView($('#msg').getBoundingClientRect())) slide($('#find').getBoundingClientRect().top - headerH() - 12);
+  }
+  const tell = t => { say(t); reveal(t); };
   function lookup(raw) {
     const t = String(raw).replace(/[#,\s]/g, ''); const n = /^\d{1,7}$/.test(t) ? Number(t) : 0;
     const vis = byN.get(byDisp.get(n) || n);
-    if (vis && vis.visit && hasFace(vis.n)) { track('smiles_search', { search_result: 'smile_visit' }); show(vis.n); return say(`${vis.visit}. Smile ${f(vis.disp || vis.n)}, delivered with love.`); }
+    if (vis && vis.visit && hasFace(vis.n)) { track('smiles_search', { search_result: 'smile_visit' }); show(vis.n); return tell(`${vis.visit}. Smile ${f(vis.disp || vis.n)}, delivered with love.`); }
     track('smiles_search', { search_result: !n ? 'not_a_number' : n < FIRST ? 'before_gallery' : n > TOTAL ? 'not_yet' : alias.has(n) ? 'same_person' : kind(n) });
-    if (!n) return say(`Type a number from ${f(FIRST)} to ${f(TOTAL)}.`, true);
-    if (n < FIRST) return say(`The gallery starts at smile ${f(FIRST)}. My first 5,000 came before I wore a camera.`);
-    if (n > TOTAL) return say(`Smile ${f(n)} hasn't happened yet. Come find me and it could be yours.`);
-    if (alias.has(n)) { const first = alias.get(n), who = byN.get(first).label; show(first); return say(who !== 'Mission Member' ? `Smile ${f(n)} was ${who === 'Dad' ? 'Dad' : 'my big sister'}, so it lives on one card.` :`Smile ${f(n)} is the same person as ${f(first)}, so it lives on one card.`); }
+    if (!n) return miss(`Type a number from ${f(FIRST)} to ${f(TOTAL)}.`);
+    if (n < FIRST) return miss(`The gallery starts at smile ${f(FIRST)}. My first 5,000 came before I wore a camera.`, false);
+    if (n > TOTAL) return miss(`Smile ${f(n)} hasn't happened yet. Come find me and it could be yours.`, false);
+    if (alias.has(n)) { const first = alias.get(n), who = byN.get(first).label; show(first); return tell(who !== 'Mission Member' ? `Smile ${f(n)} was ${who === 'Dad' ? 'Dad' : 'my big sister'}, so it lives on one card.` :`Smile ${f(n)} is the same person as ${f(first)}, so it lives on one card.`); }
     show(n);
     const fam = byN.get(n), name = fam && fam.label !== 'Mission Member' ? fam.label : '';
-    say({ face: name ? `That's ${name === 'Dad' ? 'Dad' : 'my big sister'}, ${fam.also.length + 1} smiles and counting.` : `Here's smile ${f(n)}. Is this you? Tap the card.`, off: `Smile ${f(n)} was off camera. If you were there, tell my dad.`, counted: `Smile ${f(n)} is counted. If it's you, ask for your photos.` }[kind(n)]);
+    tell({ face: name ? `That's ${name === 'Dad' ? 'Dad' : 'my big sister'}, ${fam.also.length + 1} smiles and counting.` : `Here's smile ${f(n)}. Is this you? Tap the card.`, off: `Smile ${f(n)} was off camera. If you were there, tell my dad.`, counted: `Smile ${f(n)} is counted. If it's you, ask for your photos.` }[kind(n)]);
   }
   $('#find').addEventListener('submit', e => { e.preventDefault(); lookup($('#q').value); });
 
@@ -589,7 +672,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   document.querySelectorAll('[data-take]').forEach(b => b.onclick = () => take());
   // Follow the live total, drop anything taken down, and open a shared number (/smiles/#n-6042)
   fetch('/smiles.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => { if (d && (d.in_person || d.total) > TOTAL) { TOTAL = d.in_person || d.total; wall(); } }).catch(() => {});
-  if (FORM) fetch(FORM + '?list=down', { credentials: 'omit' }).then(r => r.json()).then(d => { (d.down || []).forEach(n => down.add(alias.get(n) || n)); if (d.down && d.down.length) { deck = favs(); pos = Math.min(pos, deck.length - 1); cards.forEach(el => el.remove()); cards.clear(); layout(); wall(); } }).catch(() => {});
+  if (FORM) fetch(FORM + '?list=down', { credentials: 'omit' }).then(r => r.json()).then(d => { (d.down || []).forEach(n => down.add(alias.get(n) || n)); if (d.down && d.down.length) { stopSpin(); nextUp = null; const at = deck[pos]; deck = favs(); pos = deck.includes(at) ? deck.indexOf(at) : Math.min(pos, deck.length - 1); cards.forEach(el => el.remove()); cards.clear(); layout(); wall(); } }).catch(() => {});
   // Printed Smile Visit cards carry ?utm_content=smile-visit-NNN. /smiles/visits.json says whose smile that is (null until the visit),
   // so the placeholder #n- printed in the code never opens someone else's card.
   const visit = (new URLSearchParams(location.search).get('utm_content') || '').match(/^smile-visit-\d{3}$/);
