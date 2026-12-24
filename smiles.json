@@ -1,12 +1,12 @@
 {
-  "total": 11325,
-  "in_person": 7701,
-  "counted": 2601,
+  "total": 11543,
+  "in_person": 7919,
+  "counted": 2819,
   "estimate": 5100,
   "online": 3624,
   "goal": 1000000,
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-23",
   "note": "In person: counted frame by frame on her harness camera, plus an off-camera estimate (Smile Ledger). Online: every like, comment, share and save on her posts, recounted every Sunday (Online Smiles).",
   "online_as_of": "2026-12-16",
-  "outing_days": 46
+  "outing_days": 48
 }
