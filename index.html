@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- atd-scan: a scan of a printed QR code opens /scan.html. Runs before Analytics so the visit counts once. -->
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search), s = (q.get('utm_source') || '').toLowerCase(), m = (q.get('utm_medium') || '').toLowerCase();
+      if (!/^(in_person|qr)$/.test(m) && !/^(qr|sticker)$/.test(s)) return;
+      if (!m) q.set('utm_medium', 'in_person');
+      if (!s) q.set('utm_source', 'qr');
+      location.replace('/scan.html?' + q.toString());
+    } catch (e) { /* old browser: stay on the home page */ }
+  })();
+</script>
 <!-- Google tag (GA4). Custom events: /analytics-events.js -->
 <script>
   window.dataLayer = window.dataLayer || [];

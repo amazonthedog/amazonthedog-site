@@ -23,6 +23,8 @@
  *            photo_share and gallery_filter through window.atdTrack (below adds their cta_id).
  * Smiles:    /smiles/ sends smiles_search (the kind of result, never the number), smiles_spin, smiles_view,
  *            member_open, member_share, photo_request_open/send, takedown_open/send, smiles_form_error. tip_click = Gumroad tips.
+ * Scan page: /scan.html (every printed QR code opens it, Dec 26 2026) sends scan_step and scan_when (which screen or answer,
+ *            in smiles_view), scan_found, notify_send and photo_request_send.
  * Music:     the SoundCloud players (iframe.sc-player) on the homepage and /music/ send
  *            music_play (first play of each song), music_progress (25/50/75 %), music_finish,
  *            music_listen (seconds of each listening stretch) and music_share.
@@ -50,7 +52,7 @@
   // Microsoft Clarity project id (visit replays + heat maps). Empty = Clarity off.
   var CLARITY_ID = 'zl7b85ne7k'; // project "amazonthedog.com", Amazon The Dog Google login, Nov 29 2026
   // Goals and big moments also go to Clarity, so its replays can be filtered by them
-  var CLARITY_EVENTS = { qr_scan: 1, follow_click: 1, invite_click: 1, book_click: 1, calendar_click: 1, music_play: 1, music_finish: 1, photo_love: 1, photo_share: 1, follow_page_click: 1, menu_open: 1, rage_click: 1 };
+  var CLARITY_EVENTS = { qr_scan: 1, scan_found: 1, notify_send: 1, photo_request_send: 1, follow_click: 1, invite_click: 1, book_click: 1, calendar_click: 1, music_play: 1, music_finish: 1, photo_love: 1, photo_share: 1, follow_page_click: 1, menu_open: 1, rage_click: 1 };
   function clarity() {
     if (typeof window.clarity !== 'function') return;
     try { window.clarity.apply(window, arguments); } catch (err) { /* ignore */ }
