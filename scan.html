@@ -32,52 +32,282 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://amazonthedog.github.io">
 <style>
-@font-face{font-family:Fredoka;src:url(/fonts/fredoka-latin-var.woff2) format("woff2");font-weight:400 700}
-@font-face{font-family:Inter;src:url(/fonts/inter-latin-var.woff2) format("woff2");font-weight:400 600}
-:root{--bg:#F6F1E7;--card:#FFFDF8;--ink:#141414;--muted:#5B554B;--line:#DDD4C2;--teal:#137F80;--onteal:#fff;--pink:#C4295E;--gold:#E3B23C;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#121412;--card:#1A1E1B;--ink:#F3EEE3;--muted:#B6AFA2;--line:#2C322D;--teal:#2BB8B8;--onteal:#0B1414;--pink:#F488AB;--gold:#EBC15A}}
-:root[data-theme=light]{--bg:#F6F1E7;--card:#FFFDF8;--ink:#141414;--muted:#5B554B;--line:#DDD4C2;--teal:#137F80;--onteal:#fff;--pink:#C4295E;--gold:#E3B23C}
-:root[data-theme=dark]{--bg:#121412;--card:#1A1E1B;--ink:#F3EEE3;--muted:#B6AFA2;--line:#2C322D;--teal:#2BB8B8;--onteal:#0B1414;--pink:#F488AB;--gold:#EBC15A}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,system-ui,sans-serif}
-h1,h2,h3,button,.f{font-family:Fredoka,system-ui,sans-serif}h1,h2,h3,p{margin:0}
-.note{background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:10px 20px;text-align:center}
-.wrap{max-width:520px;margin:0 auto;padding:18px 20px 48px;display:grid;gap:22px}
-.slip{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:16px;display:grid;grid-template-columns:1fr 104px;gap:4px 12px;align-items:end;overflow:hidden}
-.slip b{font:700 clamp(1.5rem,7vw,1.9rem)/1 Fredoka;grid-column:1}.slip dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:15px}.slip dt{color:var(--muted)}.slip dd{margin:0;font-weight:600}
-.slip img{grid-column:2;grid-row:1/3;width:104px;height:auto;margin-bottom:-16px;display:block}
-h1{font-size:clamp(2rem,9.4vw,2.6rem);line-height:1.04;font-weight:700;text-wrap:balance}.lede{color:var(--muted);margin-top:8px}
-h2{font-size:1.55rem;line-height:1.12;font-weight:700;text-wrap:balance}
-button,.btn{appearance:none;border:0;cursor:pointer;min-height:54px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:1.1rem;color:var(--onteal);background:var(--teal);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:9px;font-family:Fredoka,system-ui,sans-serif;text-align:center}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.txt{background:none;color:var(--teal);min-height:44px;padding:6px;text-decoration:underline;text-underline-offset:3px;font-size:1rem}
-.stack{display:grid;gap:10px}.when button{justify-content:space-between;min-height:62px;padding:12px 22px}.when span{font:400 15px Inter;opacity:.85}
-.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:0;padding:0}.faces button{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;width:100%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--line)}.faces button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.faces img{width:100%;height:100%;object-fit:cover;display:block}.faces span{position:absolute;left:6px;bottom:6px;background:#141414;color:#fff;font:600 13px Fredoka;padding:2px 8px;border-radius:99px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{min-height:44px;font-size:1rem;padding:8px 16px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
-.me{background:var(--card);border:3px solid var(--ink);border-radius:22px;overflow:hidden}.me img{width:100%;aspect-ratio:4/4.4;object-fit:cover;display:block}.me div{padding:14px 18px 18px;display:flex;justify-content:space-between;align-items:end;gap:10px}.me strong{font:700 2.1rem/1 Fredoka;display:block}.me small{color:var(--muted);font-size:15px}
-.stamp{font:700 1rem Fredoka;color:var(--pink);border:3px solid var(--pink);border-radius:10px;padding:4px 10px;transform:rotate(-6deg);white-space:nowrap}
-form{display:grid;gap:14px}label{font-weight:600;font-size:16px;display:grid;gap:6px}label em{font-style:normal;font-weight:400;color:var(--muted)}input{font:400 17px Inter;padding:13px 15px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%;min-width:0}
-fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}legend{font-weight:600;font-size:16px;padding:0 0 6px}label.r{display:flex;align-items:center;gap:12px;font-weight:400;min-height:48px;padding:8px 15px;border:2px solid var(--line);border-radius:14px;background:var(--card)}label.r input{width:22px;height:22px;flex:none;accent-color:var(--teal)}.hp{position:absolute;left:-9999px;width:1px;height:1px}button[disabled]{opacity:.6}.err a{color:inherit}
-input:focus{border-color:var(--teal)}.small{font-size:15px;color:var(--muted)}.err{color:var(--pink);font-weight:600}
-.follow{border-top:2px solid var(--line);padding-top:22px;display:grid;gap:12px}.follow .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.follow .btn{font-size:1.02rem;padding:10px 12px}.fb{background:#1666D8;color:#fff}.ig{background:#C4295E;color:#fff}.yt{background:#C4120C;color:#fff}.tt{background:#141414;color:#fff;box-shadow:inset 0 0 0 1px #555}.follow .fb{grid-column:1/3;min-height:60px;font-size:1.15rem}
-.more{display:grid;gap:2px;justify-items:start}.more a{color:var(--teal);font-weight:600;min-height:40px;display:inline-flex;align-items:center}
-@media (prefers-reduced-motion:no-preference){.step{animation:in .28s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
-</style></head><body>
-<main class="wrap" id="scan">
-<section class="slip" aria-label="Delivery slip"><b>Delivered</b><dl><dt>Contents</dt><dd>One smile</dd><dt>From</dt><dd>Amazon the Dog</dd><dt>To</dt><dd>You</dd></dl><img src="/img/cutout-400.webp" alt="Amazon, a black golden shepherd" width="400" height="537"></section>
-<section class="step stack" id="s-when"><div><h1>Let's find your smile.</h1><p class="lede">You're part of my million now. When did we meet?</p></div>
-<div class="stack when"><button data-when="today">Today <span>just now, or earlier</span></button><button class="alt" data-when="week">This past week <span>newest cards</span></button><button class="alt" data-when="before">Before that <span>pick a month</span></button></div></section>
-<section class="step stack" id="s-faces" hidden><button class="txt" data-back="when" style="justify-self:start">Back</button><div><h2 id="fh"></h2><p class="lede" id="fp"></p></div><div class="chips" id="chips"></div><ul class="faces" id="faces"></ul><button class="alt" id="more">Show more faces</button><button id="nope">I don't see me</button></section>
-<section class="step stack" id="s-card" hidden><h2>Is this you?</h2><div class="me"><img id="ci" alt="A Mission Member smiling at Amazon"><div><p><small>Smile number</small><strong id="cn"></strong><small id="cm"></small></p><span class="stamp" id="stamp" hidden>THAT'S ME</span></div></div>
+@font-face { font-family: "Fredoka"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/fredoka-latin-var.woff2) format("woff2"); unicode-range: U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+20AC,U+2122; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/fonts/inter-latin-var.woff2) format("woff2"); unicode-range: U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+20AC,U+2122; }
+@font-face { font-family: "Fredoka Fallback"; font-weight: 300 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 100.06%; ascent-override: 97.34%; descent-override: 23.59%; line-gap-override: 0%; }
+@font-face { font-family: "Fredoka Fallback"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 93.4%; ascent-override: 104.3%; descent-override: 25.3%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 106.23%; ascent-override: 91.22%; descent-override: 22.78%; line-gap-override: 0%; }
+:root {
+  --bg: #F6F1E7; --surface: #FFFBF3; --ink: #141414; --muted: #5B554B; --line: #E2D9C8;
+  --teal: #1FA3A3; --teal-strong: #137F80; --on-teal: #FFFFFF;
+  --green: #2F6B3F; --band: #2F6B3F; --on-band: #F6F1E7; --on-band-muted: #CFE0D1; --gold-on-band: #F5D98A;
+  --gold: #E3B23C; --pink: #E8457A; --pink-strong: #C4295E;
+  --photo-a: #2A2D2A; --solid: #141414; --on-solid: #F6F1E7;
+  --display: "Fredoka", "Fredoka Fallback", "Baloo 2", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --s1: 0.875rem; --s2: 1rem; --s3: 1.125rem; --s4: 1.5rem; --s5: 2.25rem; --s6: clamp(2.6rem, 7vw, 4.5rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121412; --surface: #1A1E1B; --ink: #F3EEE3; --muted: #B6AFA2; --line: #2C322D;
+    --teal: #2BB8B8; --teal-strong: #2BB8B8; --on-teal: #0B1414;
+    --green: #7DBB8C; --band: #1C3424; --on-band: #F3EEE3; --on-band-muted: #A9C7AF; --gold-on-band: #EBC15A;
+    --gold: #EBC15A; --pink: #F06A95; --pink-strong: #F488AB; --photo-a: #2F3430; --solid: #F3EEE3; --on-solid: #121412;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121412; --surface: #1A1E1B; --ink: #F3EEE3; --muted: #B6AFA2; --line: #2C322D;
+  --teal: #2BB8B8; --teal-strong: #2BB8B8; --on-teal: #0B1414;
+  --green: #7DBB8C; --band: #1C3424; --on-band: #F3EEE3; --on-band-muted: #A9C7AF; --gold-on-band: #EBC15A;
+  --gold: #EBC15A; --pink: #F06A95; --pink-strong: #F488AB; --photo-a: #2F3430; --solid: #F3EEE3; --on-solid: #121412;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: var(--s2); line-height: 1.6; overflow-x: hidden; }
+h1, h2 { font-family: var(--display); font-weight: 600; line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+button { font: inherit; color: inherit; }
+.wrap { max-width: 1240px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-family: var(--display); font-weight: 500; font-size: var(--s1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
+.band { background: var(--band); color: var(--on-band); }
+.band .eyebrow { color: var(--gold-on-band); }
+
+/* Header (same as the homepage) */
+.top { padding-block: 18px; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 1.3rem; text-decoration: none; }
+.disc { border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, var(--teal) 0 30%, color-mix(in srgb, #fff 45%, var(--teal)) 31% 34%, var(--teal) 35% 60%, color-mix(in srgb, #000 22%, var(--teal)) 61% 66%, var(--teal) 67% 100%); box-shadow: 0 10px 18px -10px rgba(0,0,0,.45); }
+.mini-disc { width: 30px; height: 12px; }
+
+/* Buttons */
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: var(--s3); text-decoration: none; padding: 14px 22px; border-radius: 999px; border: 0; cursor: pointer; transition: transform .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-ig { background: var(--teal-strong); color: var(--on-teal); box-shadow: 0 6px 0 -2px color-mix(in srgb, var(--teal-strong) 45%, transparent); }
+.btn-yt { background: var(--solid); color: var(--on-solid); }
+.band .btn-yt { background: var(--on-band); color: var(--band); }
+.btn-alt { font-size: var(--s2); padding: 10px 18px; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+.band .btn-alt { color: var(--on-band); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--on-band) 45%, transparent); }
+.btn-alt svg { width: 18px; height: 18px; }
+
+
+/* Footer */
+footer { padding-block: 36px; font-size: var(--s1); color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; }
+footer .links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+footer a { text-decoration: none; font-weight: 500; color: var(--ink); }
+
+
+
+/* ---------- Scan page ---------- */
+[hidden] { display: none !important; }
+main { font-size: 17px; line-height: 1.5; }
+main h1, main h2, main p { margin: 0; }
+.col { max-width: 560px; margin-inline: auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+.top .site-nav ul { column-gap: 20px; }
+main button, .b { appearance: none; border: 0; cursor: pointer; min-height: 54px; padding: 12px 20px; border-radius: 999px; font: 600 1.1rem/1.2 var(--display); color: var(--on-teal); background: var(--teal-strong); text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 9px; text-align: center; }
+main .alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+main .txt { background: none; color: var(--teal-strong); min-height: 44px; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; font-size: 1rem; justify-self: start; }
+main button[disabled] { opacity: .6; }
+.lede { color: var(--muted); }
+
+/* The sticker's delivery slip, with the way home built in */
+main { --edge: var(--ink); }
+.slip { --surface: #FFFBF3; --ink: #141414; --muted: #5B554B; --solid: #141414; --on-solid: #F6F1E7; color: var(--ink); margin-top: 14px; background: var(--surface); border: 3px solid var(--edge); border-radius: 20px; overflow: hidden; }
+.slip .in { display: grid; grid-template-columns: 1fr 96px; align-items: end; gap: 12px; padding: 14px 16px 0; }
+.slip .what { padding-bottom: 14px; }
+.slip b { font: 700 clamp(1.5rem, 7vw, 1.9rem)/1 var(--display); }
+.slip dl { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; font-size: 15px; }
+.slip dt { color: var(--muted); } .slip dd { margin: 0; font-weight: 600; }
+.slip img { width: 96px; height: auto; display: block; }
+.slip a { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; min-height: 50px; padding: 10px 16px; background: var(--solid); color: var(--on-solid); text-decoration: none; font: 600 1rem/1.2 var(--display); }
+.slip a:focus-visible { outline-offset: -6px; }
+.slip a span + span { white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+
+/* Find your smile */
+.find { padding-bottom: 34px; }
+.step, .stack { display: grid; gap: 12px; }
+main h1 { font-size: clamp(2rem, 9.4vw, 2.6rem); line-height: 1.04; font-weight: 700; } main h1 + .lede, main h2 + .lede { margin-top: 6px; }
+main h2 { font-size: 1.6rem; line-height: 1.12; font-weight: 700; }
+.when { grid-template-columns: 1fr 1fr; gap: 10px; }
+.when button { flex-direction: column; gap: 3px; min-height: 66px; padding: 10px 8px; border-radius: 22px; }
+.when button:first-child { grid-column: 1 / -1; }
+.when span { font: 400 15px/1.2 var(--body); }
+.faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; list-style: none; margin: 0; padding: 0; }
+.faces button { all: unset; box-sizing: border-box; cursor: pointer; display: block; position: relative; width: 100%; aspect-ratio: 4/5; border-radius: 14px; overflow: hidden; background: var(--line); }
+.faces button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.faces img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.faces span { position: absolute; left: 6px; bottom: 6px; background: #141414; color: #fff; font: 600 13px var(--display); padding: 2px 8px; border-radius: 99px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips button { min-height: 44px; font-size: 1rem; padding: 8px 16px; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+.chips [aria-pressed=true] { background: var(--ink); color: var(--bg); box-shadow: none; }
+.me { background: var(--surface); border: 3px solid var(--ink); border-radius: 22px; overflow: hidden; }
+.me img { width: 100%; aspect-ratio: 4/4.4; object-fit: cover; display: block; }
+.me div { padding: 14px 18px 18px; display: flex; justify-content: space-between; align-items: end; gap: 10px; }
+.me strong { font: 700 2.1rem/1 var(--display); display: block; } .me small { color: var(--muted); font-size: 15px; }
+.stamp { font: 700 1rem var(--display); color: var(--pink-strong); border: 3px solid var(--pink-strong); border-radius: 10px; padding: 4px 10px; transform: rotate(-6deg); white-space: nowrap; }
+form { display: grid; gap: 14px; } label { font-weight: 600; font-size: 16px; display: grid; gap: 6px; } label em { font-style: normal; font-weight: 400; color: var(--muted); }
+input { font: 400 17px var(--body); padding: 13px 15px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; min-width: 0; }
+input:focus { border-color: var(--teal-strong); outline: 3px solid var(--teal); outline-offset: 2px; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; min-width: 0; } legend { font-weight: 600; font-size: 16px; padding: 0 0 6px; }
+label.r { display: flex; align-items: center; gap: 12px; font-weight: 400; min-height: 48px; padding: 8px 15px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); }
+label.r input { width: 22px; height: 22px; flex: none; accent-color: var(--teal-strong); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.small { font-size: 15px; color: var(--muted); } .err { color: var(--pink-strong); font-weight: 600; } .err a { color: inherit; }
+
+/* Follow the mission */
+.ride { padding-block: 34px 38px; }
+.ride .col { gap: 18px; }
+.ride .lede { color: var(--on-band-muted); margin-top: 6px; }
+.tally { display: grid; gap: 8px; }
+.tally p { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; color: var(--on-band-muted); }
+.tally strong { font: 700 2.7rem/1 var(--display); color: var(--gold-on-band); font-variant-numeric: tabular-nums; }
+.meter { height: 12px; border-radius: 999px; background: color-mix(in srgb, var(--on-band) 22%, transparent); overflow: hidden; }
+.meter span { display: block; height: 100%; min-width: 12px; border-radius: inherit; background: var(--gold-on-band); }
+.apps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.apps a { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 12px; min-height: 70px; padding: 11px 12px; border-radius: 18px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.apps .ico { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; color: #fff; } .apps svg { width: 25px; height: 25px; }
+.fb { background: #1666D8; } .ig { background: #C4295E; } .yt { background: #C4120C; } .tt { background: #141414; box-shadow: inset 0 0 0 1px #555; }
+.apps b { display: block; font: 600 1.15rem/1.2 var(--display); } .apps small { display: block; color: var(--muted); font-size: 14px; line-height: 1.3; }
+.apps .go { font: 600 1rem/1 var(--display); padding: 11px 15px; border-radius: 999px; background: var(--teal-strong); color: var(--on-teal); }
+.band .out { background: transparent; color: var(--on-band); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--on-band) 55%, transparent); }
+.band a:focus-visible { outline-color: var(--gold-on-band); }
+
+/* Look around her site */
+.around { padding-block: 36px 30px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { display: block; border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.tile img { width: 100%; height: auto; aspect-ratio: 5/4; object-fit: cover; display: block; }
+.tile span { display: block; padding: 11px 14px 13px; } .tile b { display: block; font: 600 1.12rem/1.2 var(--display); } .tile small { display: block; color: var(--muted); font-size: 14px; line-height: 1.35; margin-top: 2px; }
+.tile.home { grid-column: 1 / -1; border: 3px solid var(--ink); }
+.tile.home img { aspect-ratio: 16/10; object-position: 50% 3%; }
+.tile.home span { padding: 14px 16px 16px; } .tile.home b { font-size: 1.5rem; } .tile.home small { font-size: 16px; }
+.tile.home i { font-style: normal; margin-top: 12px; }
+.invite { display: grid; gap: 12px; padding: 18px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.invite h3 { margin: 0; font: 600 1.25rem/1.2 var(--display); } .invite p { color: var(--muted); }
+@media (min-width: 760px) {
+  .around .col { max-width: 920px; } .tiles { grid-template-columns: repeat(4, 1fr); }
+  .tile.home { display: grid; grid-template-columns: 1fr 1fr; align-items: center; } .tile.home img { height: 100%; }
+  .invite { grid-template-columns: 1fr auto; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) { .step.in { animation: in .28s ease-out; } @keyframes in { from { opacity: 0; transform: translateY(10px); } } }
+</style>
+<link rel="stylesheet" href="/site-menu.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="Amazon the Dog home"><span class="disc mini-disc" aria-hidden="true"></span>Amazon the Dog</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/" data-cta="scan_menu_home">Home</a></li>
+        <li><a href="/#mission">The mission</a></li>
+        <li><a href="/#events">Where she'll be</a></li>
+        <li><a href="/#book">Her book</a></li>
+        <li><a href="/music/">Her songs</a></li>
+        <li><a href="/gallery/">Photos</a></li>
+        <li><a href="/#story">Her story</a></li>
+      </ul>
+      <div class="nav-follow">
+        <p><b>Join the Million Smile Mission</b>Follow her on any app. Every one gets different videos.</p>
+        <div class="nav-icons">
+          <a href="https://www.instagram.com/amazonthedog__" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.youtube.com/@AmazonTheDogDelivers" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9v6l5-3z"/></svg></a>
+          <a href="https://www.tiktok.com/@amazonthedog" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h3a4 4 0 0 0 4 4v3a7 7 0 0 1-4-1.3V15a6 6 0 1 1-6-6h.5v3.2A3 3 0 1 0 14 15z"/></svg></a>
+          <a href="https://www.facebook.com/amazonthedog" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a>
+          <a href="https://www.snapchat.com/@amazonthedog" target="_blank" rel="noopener" aria-label="Snapchat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3c3 0 5 2.2 5 5.2v2.3l1.6-.5c.6-.2 1 .6.4 1l-1.8 1c.6 1.6 1.9 2.8 3.4 3.3.5.2.4.9-.1 1-1 .3-1.6.5-1.8 1.4-1.2-.1-2.3.1-3.4.9-.7.5-1.4.9-3.3.9s-2.6-.4-3.3-.9c-1.1-.8-2.2-1-3.4-.9-.2-.9-.8-1.1-1.8-1.4-.5-.1-.6-.8-.1-1 1.5-.5 2.8-1.7 3.4-3.3l-1.8-1c-.6-.4-.2-1.2.4-1l1.6.5V8.2C7 5.2 9 3 12 3z"/></svg></a>
+          <a href="https://soundcloud.com/amazonthedog" target="_blank" rel="noopener" aria-label="SoundCloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.4 7.6v10h7.9a3.4 3.4 0 0 0 .5-6.8 5.2 5.2 0 0 0-8.4-3.2zM8.3 8.9h1.1v8.7H8.3zM6.2 10.2h1.1v7.4H6.2zM4.1 11.6h1.1v6H4.1zM2 13.2h1.1v4.4H2z"/></svg></a>
+          <a href="https://www.linkedin.com/company/amazonthedog" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a>
+        </div>
+        <a class="fp-all" href="/follow/">See every channel →</a>
+      </div>
+    </nav>
+    <div class="hdr-actions">
+      <button class="btn btn-ig follow-toggle" type="button" aria-expanded="false" aria-controls="follow-panel">Follow <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="follow-panel" id="follow-panel" hidden>
+        <div class="fp-head">
+          <b>Join the Million Smile Mission</b>
+          <span><strong data-smiles="total">13,466</strong> smiles delivered so far. Pick an app and come along.</span>
+        </div>
+        <div class="fp-meter" aria-hidden="true"><span data-smiles-meter style="width: calc(100% * 13466 / 1000000)"></span></div>
+        <ul class="fp-list">
+        <li><a href="https://www.instagram.com/amazonthedog__" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span><b>Instagram</b><small>@amazonthedog__</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.youtube.com/@AmazonTheDogDelivers" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9v6l5-3z"/></svg></span><span><b>YouTube</b><small>@AmazonTheDogDelivers</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.tiktok.com/@amazonthedog" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h3a4 4 0 0 0 4 4v3a7 7 0 0 1-4-1.3V15a6 6 0 1 1-6-6h.5v3.2A3 3 0 1 0 14 15z"/></svg></span><span><b>TikTok</b><small>@amazonthedog</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.facebook.com/amazonthedog" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></span><span><b>Facebook</b><small>facebook.com/amazonthedog</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.snapchat.com/@amazonthedog" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3c3 0 5 2.2 5 5.2v2.3l1.6-.5c.6-.2 1 .6.4 1l-1.8 1c.6 1.6 1.9 2.8 3.4 3.3.5.2.4.9-.1 1-1 .3-1.6.5-1.8 1.4-1.2-.1-2.3.1-3.4.9-.7.5-1.4.9-3.3.9s-2.6-.4-3.3-.9c-1.1-.8-2.2-1-3.4-.9-.2-.9-.8-1.1-1.8-1.4-.5-.1-.6-.8-.1-1 1.5-.5 2.8-1.7 3.4-3.3l-1.8-1c-.6-.4-.2-1.2.4-1l1.6.5V8.2C7 5.2 9 3 12 3z"/></svg></span><span><b>Snapchat</b><small>@amazonthedog</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://soundcloud.com/amazonthedog" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.4 7.6v10h7.9a3.4 3.4 0 0 0 .5-6.8 5.2 5.2 0 0 0-8.4-3.2zM8.3 8.9h1.1v8.7H8.3zM6.2 10.2h1.1v7.4H6.2zM4.1 11.6h1.1v6H4.1zM2 13.2h1.1v4.4H2z"/></svg></span><span><b>SoundCloud</b><small>@amazonthedog</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/company/amazonthedog" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></span><span><b>LinkedIn</b><small>Amazon the Dog</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        </ul>
+        <a class="fp-all" href="/follow/">Every channel + how to help →</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="scan">
+<section class="find" id="find" aria-label="Find your smile"><div class="col">
+  <div class="slip"><div class="in"><div class="what"><b>Delivered</b><dl><dt>Contents</dt><dd>One smile</dd><dt>From</dt><dd>Amazon the Dog</dd><dt>To</dt><dd>You</dd></dl></div><img src="/img/cutout-400.webp" alt="Amazon, a black golden shepherd" width="400" height="537"></div>
+  <a href="/" data-cta="scan_slip_home"><span><span data-smiles="total">13,466</span> smiles so far</span><span>See my home page</span></a></div>
+  <div class="step" id="s-when"><div><h1>Let's find your smile.</h1><p class="lede">You're part of my million now. When did we meet?</p></div>
+<div class="stack when"><button data-when="today">Today <span>Just now, or earlier</span></button><button class="alt" data-when="week">This past week <span>Newest cards</span></button><button class="alt" data-when="before">Before that <span>Pick a month</span></button></div></div>
+<div class="step" id="s-faces" hidden><button class="txt" data-back="when">Back</button><div><h2 id="fh"></h2><p class="lede" id="fp"></p></div><div class="chips" id="chips"></div><ul class="faces" id="faces"></ul><button class="alt" id="more">Show more faces</button><button id="nope">I don't see me</button></div>
+<div class="step" id="s-card" hidden><h2>Is this you?</h2><div class="me"><img id="ci" alt="A Mission Member smiling at Amazon"><div><p><small>Smile number</small><strong id="cn"></strong><small id="cm"></small></p><span class="stamp" id="stamp" hidden>THAT'S ME</span></div></div>
 <div class="stack" id="ask1"><button id="yes">That's me</button><button class="alt" data-back="faces">Not me, go back</button></div>
-<div class="stack" id="ask2" hidden><p>There you are. I remember you! Your photos and video from our visit are yours, free. Want them?</p><button id="photos">Send me my photos</button><button class="alt" id="share">Share my card</button></div></section>
-<section class="step stack" id="s-form" hidden><button class="txt" data-back="when" style="justify-self:start">Back</button><div><h2 id="nh"></h2><p class="lede" id="np"></p></div>
+<div class="stack" id="ask2" hidden><p>There you are. I remember you! Your photos and video from our visit are yours, free. Want them?</p><button id="photos">Send me my photos</button><button class="alt" id="share">Share my card</button></div></div>
+<div class="step" id="s-form" hidden><button class="txt" data-back="when">Back</button><div><h2 id="nh"></h2><p class="lede" id="np"></p></div>
 <form id="form" novalidate><label>Your email<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label><label id="lw">When we met<input name="when" placeholder="Saturday afternoon"></label><label>What you were wearing<input name="wear" placeholder="Red hoodie, white hat"></label><label><span>Where we met <em>(kept private)</em></span><input name="where" placeholder="The mall, by the food court"></label>
-<fieldset id="who" hidden><legend>Who's in the photo?</legend><label class="r"><input type="radio" name="age" value="me"> Me, and I'm an adult</label><label class="r"><input type="radio" name="age" value="child"> My child, and I'm their parent</label></fieldset><input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="err" id="err" role="alert" hidden></p><button id="send"></button><p class="small" id="priv"></p></form></section>
-<section class="step stack" id="s-done" hidden><h2>Got it. I'm on it.</h2><p id="dp"></p><button class="alt" data-back="when">Find another smile</button></section>
-<section class="follow" id="follow"><h2>Come see who I meet next</h2><div class="g"><a class="btn fb" href="https://www.facebook.com/amazonthedog" target="_blank" rel="noopener">Follow on Facebook</a><a class="btn ig" href="https://www.instagram.com/amazonthedog__" target="_blank" rel="noopener">Instagram</a><a class="btn yt" href="https://www.youtube.com/@AmazonTheDogDelivers" target="_blank" rel="noopener">YouTube</a><a class="btn tt" href="https://www.tiktok.com/@amazonthedog" target="_blank" rel="noopener">TikTok</a></div></section>
-<nav class="more" aria-label="More"><a href="/">See the whole mission</a><a href="/smiles/">Look up a smile number</a><a href="/privacy.html">Privacy</a></nav>
+<fieldset id="who" hidden><legend>Who's in the photo?</legend><label class="r"><input type="radio" name="age" value="me"> Me, and I'm an adult</label><label class="r"><input type="radio" name="age" value="child"> My child, and I'm their parent</label></fieldset><input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="err" id="err" role="alert" hidden></p><button id="send"></button><p class="small" id="priv"></p></form></div>
+<div class="step" id="s-done" hidden><h2>Got it. I'm on it.</h2><p id="dp"></p><a class="b" href="/" data-cta="scan_done_home">Go to my home page</a><button class="alt" data-back="when">Find another smile</button></div>
+</div></section>
+
+<section class="band ride" id="follow" aria-labelledby="ride-title"><div class="col">
+  <div><h2 id="ride-title">Follow the Million Smile Mission</h2><p class="lede">Dad and I are going for one million smiles. Pick your app and come along for a smile a day.</p></div>
+  <div class="tally"><p><strong data-smiles="total">13,466</strong> of 1,000,000 smiles</p><div class="meter" role="img" aria-label="13,466 of 1,000,000 smiles" data-smiles-label="{total} of 1,000,000 smiles"><span data-smiles-meter style="width: calc(100% * 13466 / 1000000)"></span></div></div>
+  <ul class="apps">
+        <li><a href="https://www.facebook.com/amazonthedog" target="_blank" rel="noopener"><span class="ico fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></span><span><b>Facebook</b><small>The longer stories, for the whole family</small></span><span class="go">Follow</span></a></li>
+        <li><a href="https://www.instagram.com/amazonthedog__" target="_blank" rel="noopener"><span class="ico ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span><b>Instagram</b><small>Reels most days, Stories every day</small></span><span class="go">Follow</span></a></li>
+        <li><a href="https://www.youtube.com/@AmazonTheDogDelivers" target="_blank" rel="noopener"><span class="ico yt"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9v6l5-3z"/></svg></span><span><b>YouTube</b><small>Short videos of the people I meet</small></span><span class="go">Watch</span></a></li>
+        <li><a href="https://www.tiktok.com/@amazonthedog" target="_blank" rel="noopener"><span class="ico tt"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h3a4 4 0 0 0 4 4v3a7 7 0 0 1-4-1.3V15a6 6 0 1 1-6-6h.5v3.2A3 3 0 1 0 14 15z"/></svg></span><span><b>TikTok</b><small>Catches, reviews and store visits</small></span><span class="go">Follow</span></a></li>
+  </ul>
+  <a class="b out" href="/follow/">See all 7 channels</a>
+</div></section>
+
+<section class="around" id="explore" aria-labelledby="around-title"><div class="col">
+  <h2 id="around-title">Come see the rest of my world</h2>
+  <div class="tiles">
+        <a class="tile home" href="/" data-cta="scan_explore_home"><img src="/img/hero-640.webp" alt="Amazon sitting in the grass with a chew in her mouth and a blue bandana" loading="lazy" width="640" height="800"><span><b>Start at my home page</b><small>The mission, my story, how we count and where I'll be next.</small><i class="b">Go to my home page</i></span></a>
+        <a class="tile" href="/gallery/"><img style="object-position: 50% 52%" src="/img/gallery/sunny-grin-720.webp" alt="Amazon grinning in the sun with her tongue out" loading="lazy" width="720" height="576"><span><b>My photos</b><small>My best sides. All of them.</small></span></a>
+        <a class="tile" href="/music/"><img style="object-position: 50% 30%" src="/img/gallery/silly-grin-720.webp" alt="Amazon with her head back and her mouth wide open" loading="lazy" width="720" height="576"><span><b>My songs</b><small>Yes, I have an album.</small></span></a>
+        <a class="tile" href="/smiles/"><img style="object-position: 50% 8%" src="/img/gallery/portrait-720.webp" alt="Amazon looking right at you" loading="lazy" width="720" height="576"><span><b>The smile wall</b><small>The people who smiled back.</small></span></a>
+        <a class="tile" href="/#book"><img style="object-position: 50% 4%" src="/img/book/cover-1000.webp" alt="The cover of Amazon the Dog and the 12 Days of Smiles" loading="lazy" width="720" height="576"><span><b>My book</b><small>Told by me. Dad typed.</small></span></a>
+  </div>
+  <div class="invite"><div><h3>Want me to come to you?</h3><p>Schools, store events, nursing homes, parades. Tell me the date and the place.</p></div><a class="b" href="https://ig.me/m/amazonthedog__" target="_blank" rel="noopener">Message me on Instagram</a></div>
+</div></section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Amazon the Dog · Shepherd strength. Golden heart.</span>
+    <span class="links">
+      <a href="https://www.instagram.com/amazonthedog__" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@AmazonTheDogDelivers" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@amazonthedog" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/amazonthedog" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.snapchat.com/@amazonthedog" target="_blank" rel="noopener">Snapchat</a>
+      <a href="https://www.linkedin.com/company/amazonthedog" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://soundcloud.com/amazonthedog" target="_blank" rel="noopener">SoundCloud</a>
+    </span>
+    <span>A family dog. Not affiliated with Amazon.com, Inc. · <a href="/" data-cta="scan_footer_home">Home</a> · <a href="/gallery/">Photos</a> · <a href="/smiles/">Smiles</a> · <a href="/music/">Music</a> · <a href="/privacy.html">Privacy</a></span>
+  </div>
+</footer>
 <script>
 let MEM=[],MONTHS=['December 2026','November 2026','October 2026'],PHOTOS='https://amazonthedog.github.io/smile-photos/',FORM='';const PH=n=>`${PHOTOS}${n}.webp`,$=s=>document.querySelector(s),ALL=['when','faces','card','form','done'];
 const track=(n,p)=>{if(window.atdTrack)window.atdTrack(n,p||{});else(window.atdQueue=window.atdQueue||[]).push([n,p||{}])};
@@ -87,7 +317,7 @@ const ready=fetch('/smiles/',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;retur
  try{const c=new AbortController();setTimeout(()=>c.abort(),6000);(await(await fetch(FORM+'?list=down',{credentials:'omit',signal:c.signal})).json()).down.forEach(n=>down.add(n))}catch(e){}
  MEM=all.filter(m=>!down.has(m.n)&&!(m.a||[]).some(a=>down.has(a))).map(m=>({n:m.n,d:m.d||m.n,m:m.m})).sort((a,b)=>b.n-a.n);return true}).catch(()=>false);
 let list=[],shown=12,cur=null,mode='notify',when='';
-function go(s,top=true){ALL.forEach(x=>$('#s-'+x).hidden=x!==s);if(top)scrollTo({top:s==='when'?0:$('#s-'+s).getBoundingClientRect().top+scrollY-12,behavior:'instant'});track('scan_step',{smiles_view:s})}
+function go(s,top=true){ALL.forEach(x=>$('#s-'+x).hidden=x!==s);$('#s-'+s).classList.add('in');if(top)scrollTo({top:s==='when'?0:$('#s-'+s).getBoundingClientRect().top+scrollY-96,behavior:'instant'});track('scan_step',{smiles_view:s})}
 const fmt=n=>n.toLocaleString('en-US');
 function grid(){const g=$('#faces');g.textContent='';list.slice(0,shown).forEach(m=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Smile '+fmt(m.d));b.innerHTML=`<img src="${PH(m.n)}" alt="" loading="lazy"><span>${fmt(m.d)}</span>`;b.onclick=()=>open(m);li.append(b);g.append(li)});$('#more').hidden=shown>=list.length}
 function open(m){cur=m;$('#ci').src=PH(m.n);$('#cn').textContent=fmt(m.d);$('#cm').textContent=m.m;$('#stamp').hidden=true;$('#ask1').hidden=false;$('#ask2').hidden=true;go('card')}
@@ -112,6 +342,9 @@ $('#form').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new 
  try{if(!await ready||!FORM)throw 0;const r=await fetch(FORM,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:mode,from:'scan',num:ph&&cur?cur.n:'',when:day,place:d.where,wear:d.wear,email:d.email,age:ph?d.age:'',site:d.site})});if(!(await r.json()).ok)throw 0}
  catch(x){b.disabled=false;b.textContent=label;track('smiles_form_error',{form_kind:mode});return say('That didn\'t go through. Try again, or message <a href="https://www.instagram.com/amazonthedog__" target="_blank" rel="noopener">@amazonthedog__ on Instagram</a>.')}
  b.disabled=false;$('#dp').textContent=ph?"My dad finds our visit in the footage, so give him up to 7 days. Then your photos come to the email you gave us.":"I'll send one email when your card is up. You already count.";track(ph?'photo_request_send':'notify_send',ph?{has_number:cur?'yes':'no',show_in_gallery:'not asked'}:{});e.target.reset();go('done')};
-</script><script src="/analytics-events.js" defer></script>
+</script>
+<script src="/smile-counter.js" defer></script>
+<script src="/site-menu.js" defer></script>
+<script src="/analytics-events.js" defer></script>
 </body>
 </html>
